@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Duelul minților: psihologia a 4 invenții</title>
+<link rel="icon" href="data:,">
 <style>
   :root{
     --fundal:#0a0f24; --panou:#141c3d; --panou2:#1d2754; --alb:#ffffff; --gri:#c9d1ee;
@@ -85,6 +86,12 @@
   .variante.dezvaluit .varianta{opacity:.22;transform:scale(.97)}
   .variante.dezvaluit .varianta.corect{opacity:1;transform:none;outline-color:var(--galben);outline-offset:-8px}
   .variante.dezvaluit .varianta.corect .lit{background:var(--galben);color:#1a1300}
+  .varianta{cursor:pointer}
+  .variante.dezvaluit .varianta.corect{outline-color:var(--verde)}
+  .variante.dezvaluit .varianta.gresit{opacity:1;transform:none;outline-color:var(--rosu);outline-offset:-8px}
+  .varianta .semn{margin-left:auto;flex:0 0 auto;font-weight:900;padding:.05em .35em;border-radius:10px;background:#fff;font-size:.75em;white-space:nowrap}
+  .varianta.corect .semn{color:#0a7a3f} .varianta.gresit .semn{color:#c0182c}
+  .variante.af .varianta .semn{margin-left:.4em}
 
   .numar{flex:1;display:flex;align-items:center;justify-content:center;gap:2vw;min-height:0}
   .ghicit{display:flex;flex-direction:column;align-items:center;gap:.8vh;padding:1.2vh 1.5vw;border-radius:18px;background:var(--panou);min-width:26vw}
@@ -164,6 +171,24 @@
   .colt button{position:relative;min-width:60px;min-height:40px}
   .colt button::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-22px}
   .mesaj{pointer-events:none}
+  /* ---- TELEFON ȚINUT ÎN PICIOARE ---- */
+  @media (max-width:600px){
+    .bara-scor{margin-top:52px}
+    .colt{gap:4px}
+    .eticheta-runda{white-space:normal}
+    .comenzi{flex-wrap:wrap;gap:5px;padding:6px}
+    .comenzi button{flex:1 1 0;min-width:0;min-height:52px;font-size:14px;padding:.3em .2em}
+    .comenzi button small{display:none}
+    .comenzi .principal{flex:1 1 100%;order:-1;font-size:18px}
+    .comenzi .minus{flex:0 0 40px}
+    .text-intrebare{font-size:21px}
+    .variante{grid-template-columns:1fr;gap:6px}
+    .varianta{font-size:17px;padding:6px 10px;gap:8px;border-radius:12px;outline-width:5px}
+    .variante.af{grid-template-columns:1fr 1fr}
+    .variante.af .varianta{font-size:22px}
+    .varianta .semn{font-size:.8em}
+    .explicatie{font-size:15px;padding:8px 10px}
+  }
 </style>
 </head>
 <body>
@@ -196,17 +221,17 @@ const INTREBARI = [
   //        Replicarea parțială: Camerer și colegii (2018), Nature Human Behaviour (partea „Google Stroop” nu s-a replicat) https://forrt.org/flora-replication-atlas/doi/10.1126/science.1207745/
   // CONCEPT: memoria externă · amuzantă
   { runda: 1, tip: "grila", timp: 15, scurt: true,
-    intrebare: "Faci poză la tablă „ca s-o ai”. Ce ții minte mai bine după aceea, după un studiu din 2011?",
-    variante: ["Unde ai salvat poza","Tot ce scria pe tablă","Culoarea markerului","Numele profesorului"], corect: 0,
-    explicatie: "**Unde** e informația, nu informația însăși: creierul o lasă pe seama **memoriei externe**, ca la carte după tipar. Atenție, **gândire critică**: o parte din studiu nu s-a mai repetat, deci ideea e încă discutată." },
+    intrebare: "Salvezi rezumatul lecției într-un folder, „ca să-l ai”. Ce ții minte mai bine, după un studiu din 2011?",
+    variante: ["Tot ce scria în rezumat","Culoarea fontului","Ora la care l-ai salvat","În ce folder l-ai salvat"], corect: 3,
+    explicatie: "**Unde** e informația, nu informația însăși: creierul o lasă pe seama **memoriei externe**, ca la carte după tipar. Atenție, **gândire critică**: o parte din studiu n-a mai ieșit când alți cercetători l-au repetat, deci ideea e încă discutată." },
 
   // SURSA: Cepeda și colegii (2006), Psychological Bulletin 132(3) https://pubmed.ncbi.nlm.nih.gov/16719566/
   //        Dunlosky și colegii (2013), Psychological Science in the Public Interest 14(1) https://doi.org/10.1177/1529100612453266
   // CONCEPT: efectul de spațiere (memoria) · amuzantă
   { runda: 1, tip: "af", timp: 15,
-    intrebare: "Tocitul toată noaptea dinaintea testului bate 4 reprize scurte de învățat, în 4 zile diferite.",
+    intrebare: "Patru ore de tocit în noaptea dinaintea testului bat aceleași patru ore, împărțite în 4 zile diferite.",
     corect: false,
-    explicatie: "**Fals.** **Efectul de spațiere**: același timp de învățat, împărțit pe zile, rămâne mult mai bine în **memorie**. Tocitul de noapte ține cam până la ieșirea din clasă." },
+    explicatie: "**Fals.** **Efectul de spațiere**: același timp de învățat, împărțit pe zile, rămâne mult mai bine în **memorie**. Ce tocești într-o noapte se uită mult mai repede." },
 
   // SURSA: Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (procedeele imaginației)
   //        Presa cu șurub ca model: https://en.wikipedia.org/wiki/Printing_press
@@ -214,20 +239,20 @@ const INTREBARI = [
   { runda: 1, tip: "termen", timp: 15,
     intrebare: "Gutenberg a luat presa cu șurub, folosită la struguri, și a pus-o să apese hârtia pe litere. Ce procedeu al imaginației e acesta?",
     variante: ["Aglutinarea","Amplificarea","Analogia","Diminuarea"], corect: 2,
-    explicatie: "**Analogia**: muți o soluție dintr-un domeniu în altul, pentru că seamănă. E un procedeu al **imaginației**: mintea combină ce știe și creează ceva ce încă nu există." },
+    explicatie: "**Analogia**: muți o soluție dintr-un domeniu în altul, pentru că seamănă. E un procedeu al **imaginației**: mintea combină ce știe și creează imagini și proiecte noi, ale unor lucruri care încă nu există." },
 
   // SURSA: Murdock (1962), „The serial position effect of free recall”, Journal of Experimental Psychology 64(5) https://en.wikipedia.org/wiki/Serial-position_effect
   // CONCEPT: efectul de poziție serială
   { runda: 1, tip: "af", timp: 15, scurt: true,
     intrebare: "Dintr-o listă de zece cuvinte auzite o dată, ținem minte mai bine primele și ultimele cuvinte.",
     corect: true,
-    explicatie: "**Adevărat.** Pe primele le-ai repetat în gând, ultimele sunt încă „proaspete”, iar mijlocul se pierde: **efectul de poziție serială**." },
+    explicatie: "**Adevărat.** Pe primele le-ai repetat în gând, ultimele sunt încă „proaspete”, iar mijlocul se reține mai slab: **efectul de poziție serială**." },
 
   // SURSA: Craik și Lockhart (1972), Journal of Verbal Learning and Verbal Behavior 11(6) https://en.wikipedia.org/wiki/Levels_of_Processing_model
   // CONCEPT: nivelurile de procesare (memoria) · amuzantă
   { runda: 1, tip: "termen", timp: 15,
     intrebare: "Ai copiat tema de la coleg în 3 minute, ca un copist. La test: gol total. De ce?",
-    variante: ["Procesare profundă","Procesare superficială","Memorie fotografică","Prea multă inteligență"], corect: 1,
+    variante: ["Procesare superficială","Procesare profundă","Memorie fotografică","Prea multă inteligență"], corect: 0,
     explicatie: "**Procesarea superficială**: ai copiat literele, nu sensul. Ce înțelegi și legi de ce știi deja (**procesarea profundă**) rămâne în **memoria de lungă durată**." },
 
   // SURSA: Miller (1956), Psychological Review 63(2); Cowan (2001), Behavioral and Brain Sciences 24 https://pubmed.ncbi.nlm.nih.gov/11515286/
@@ -235,7 +260,7 @@ const INTREBARI = [
   { runda: 1, tip: "numar", timp: 20,
     intrebare: "Câte elemente ține deodată memoria de scurtă durată, după „numărul magic” al lui George Miller (1956)?",
     raspuns: 7, unitate: "(plus sau minus 2)",
-    explicatie: "**7 ± 2**, a scris Miller (1956); cercetările mai noi spun chiar 4 ± 1 (Cowan, 2001). De aceea **memoria de scurtă durată** ține un cod doar cât îl repeți." },
+    explicatie: "**7 ± 2**, a scris Miller (1956); cercetările mai noi spun chiar 4 ± 1 (Cowan, 2001). Iar **memoria de scurtă durată** ține un cod nou doar cât ți-l repeți în gând." },
 
   // ---------------- RUNDA 2: BECUL · MOTIVAȚIA ȘI VOINȚA ----------------
   // SURSA: Ryan și Deci (2000), American Psychologist 55(1) https://doi.org/10.1037/0003-066X.55.1.68
@@ -243,23 +268,23 @@ const INTREBARI = [
   // CONCEPT: motivația intrinsecă · amuzantă
   { runda: 2, tip: "termen", timp: 15, scurt: true,
     intrebare: "Stai până la 2 noaptea să termini un nivel greu dintr-un joc, deși nu primești nimic pentru asta. Ce termen e ăsta?",
-    variante: ["Motivația extrinsecă","Frustrarea","Încăpățânarea","Motivația intrinsecă"], corect: 3,
+    variante: ["Motivația extrinsecă","Motivația intrinsecă","Frustrarea","Încăpățânarea"], corect: 1,
     explicatie: "**Motivația intrinsecă**: faci ceva din plăcerea lucrului în sine. Pe Edison îl împingeau și curiozitatea (**intrinsecă**), și investitorii (**extrinsecă**)." },
 
   // SURSA: APA Dictionary of Psychology, „frustration tolerance” https://dictionary.apa.org/frustration-tolerance
   //        Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (frustrarea, la motivație)
   // CONCEPT: toleranța la frustrare (voința) · amuzantă
   { runda: 2, tip: "termen", timp: 15, scurt: true,
-    intrebare: "Pierzi la FIFA a zecea oară, dar nu arunci controller-ul: schimbi tactica. Ce termen e ăsta?",
-    variante: ["Agresivitatea","Apatia","Toleranța la frustrare","FOMO"], corect: 2,
-    explicatie: "**Toleranța la frustrare**: rămâi calm și cauți altă cale când ceva îți blochează scopul. Edison a avut nevoie de tone de așa ceva; controller-ul tău îți mulțumește." },
+    intrebare: "Pierzi la FIFA a zecea oară, dar nu arunci controlerul: schimbi tactica. Ce termen e ăsta?",
+    variante: ["Toleranța la frustrare","Agresivitatea","Apatia","FOMO"], corect: 0,
+    explicatie: "**Toleranța la frustrare**: rămâi calm și cauți altă cale când ceva îți blochează scopul. Edison a avut nevoie de tone de așa ceva; controlerul tău îți mulțumește." },
 
   // SURSA: Rutgers, Thomas A. Edison Papers, „The Carbon Filament Lamp” https://edison.rutgers.edu/life-of-edison/biographical-essays/lighting/the-carbon-filament-lamp
   //        Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (calitățile voinței)
   // CONCEPT: perseverența, calitate a voinței
   { runda: 2, tip: "termen", timp: 15,
     intrebare: "Echipa lui Edison a încercat material după material până a găsit un fir care să țină aprins. Ce calitate a voinței arată asta?",
-    variante: ["Perseverența","Impulsivitatea","Nehotărârea","Sugestibilitatea"], corect: 0,
+    variante: ["Impulsivitatea","Nehotărârea","Perseverența","Sugestibilitatea"], corect: 2,
     explicatie: "**Perseverența**: continui spre un scop bun, schimbând mijloacele. E o calitate a **voinței**; defectul ei e **încăpățânarea**, adică ții la o hotărâre fără să asculți argumentele." },
 
   // SURSA: Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (voința: etapele actului voluntar)
@@ -269,11 +294,11 @@ const INTREBARI = [
     variante: ["Executarea hotărârii","Verificarea rezultatului","Luarea hotărârii","Lupta motivelor"], corect: 3,
     explicatie: "**Lupta motivelor** (deliberarea): cântărești variantele. Urmează luarea hotărârii, apoi executarea și verificarea. **Voința**: ne propunem conștient un scop și învingem obstacolele până îl atingem." },
 
-  // SURSA: Deci, Koestner și Ryan (1999), meta-analiză pe 128 de studii, Psychological Bulletin 125(6) https://pubmed.ncbi.nlm.nih.gov/10589297/
+  // SURSA: Deci, Koestner și Ryan (1999), metaanaliză pe 128 de studii, Psychological Bulletin 125(6) https://pubmed.ncbi.nlm.nih.gov/10589297/
   // CONCEPT: efectul de suprajustificare (motivația)
   { runda: 2, tip: "grila", timp: 15,
     intrebare: "Desenai de plăcere. De când primești bani pe fiecare desen, îți place mai puțin. Ce s-a întâmplat?",
-    variante: ["Ți-a crescut motivația intrinsecă","Recompensa a slăbit motivația intrinsecă","Ai obosit de la bani","Nimic, banii nu contează"], corect: 1,
+    variante: ["Ți-a crescut motivația intrinsecă","Ai obosit de la bani","Recompensa a slăbit motivația intrinsecă","Nimic, banii nu contează"], corect: 2,
     explicatie: "**Efectul de suprajustificare**: o recompensă din afară (**extrinsecă**), așteptată, poate stinge plăcerea (**intrinsecă**). Laudele sincere, în schimb, o pot crește." },
 
   // SURSA: Digi24 (Timișoara, noiembrie 1884) https://www.digi24.ro/regional/digi24-timisoara/timisoara-130-de-ani-de-iluminat-electric-stradal-320305
@@ -289,7 +314,7 @@ const INTREBARI = [
   // CONCEPT: procrastinarea (voința) · amuzantă
   { runda: 2, tip: "termen", timp: 15,
     intrebare: "1 noaptea. Netflix: „Continui vizionarea?” Tu: „Încă un episod.” Ce termen e ăsta?",
-    variante: ["Insomnia","Procrastinarea somnului","Somnambulismul","Ritmul circadian"], corect: 1,
+    variante: ["Insomnia","Somnambulismul","Ritmul circadian","Procrastinarea somnului"], corect: 3,
     explicatie: "**Procrastinarea somnului**: amâni culcarea, deși nu te oprește nimic. **Voința** pierde în fața plăcerii de acum. Netflix nu întreabă degeaba." },
 
   // ---------------- RUNDA 3: AVIONUL · IMAGINAȚIA ȘI EMOȚIILE ----------------
@@ -297,30 +322,30 @@ const INTREBARI = [
   // CONCEPT: euristica disponibilității (bias cognitiv) · amuzantă
   { runda: 3, tip: "termen", timp: 15, scurt: true,
     intrebare: "Aseară ai văzut un film cu rechini, iar azi nu mai intri în mare nici până la genunchi. Ce te-a păcălit?",
-    variante: ["Euristica disponibilității","Motivația intrinsecă","Fixitatea funcțională","Conflictul constructiv"], corect: 0,
-    explicatie: "**Euristica disponibilității**, un bias al **gândirii**: ce ne vine ușor în minte (filmul de aseară) ni se pare și probabil. Rechinul e în capul tău, nu în apă." },
+    variante: ["Motivația intrinsecă","Euristica disponibilității","Fixitatea funcțională","Conflictul constructiv"], corect: 1,
+    explicatie: "**Euristica disponibilității**, o eroare (bias) a **gândirii**: ce ne vine ușor în minte (filmul de aseară) ni se pare și probabil. Rechinul e în capul tău, nu în apă." },
 
   // SURSA: APA Dictionary of Psychology, „specific phobia” https://dictionary.apa.org/specific-phobia
   //        Clark și Rock (2016), Frontiers in Psychology 7:754 https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.00754/full
-  // CONCEPT: fobia față de emoție
+  // CONCEPT: fobia și emoția
   { runda: 3, tip: "af", timp: 20, scurt: true, special: "dublu",
     intrebare: "Fobia de zbor e aceeași frică obișnuită pe care o simte aproape oricine la decolare.",
     corect: false,
-    explicatie: "**Fals.** Frica de la decolare e o **emoție**: scurtă, de intensitate moderată. **Fobia** e o frică mult mai mare decât pericolul real, care te face să eviți zborul; evitarea o menține." },
+    explicatie: "**Fals.** Frica de la decolare e o **emoție**: scurtă, de intensitate moderată. **Fobia** e o frică persistentă, mult mai mare decât pericolul real, care te face să eviți zborul; evitarea o menține." },
 
   // SURSA: Duncker (1945), fixitatea funcțională https://en.wikipedia.org/wiki/Functional_fixedness
   //        Smithsonian, cutia lui Wilbur Wright (1899) https://smithsonianeducation.org/educators/lesson_plans/wright/wing_warping.html
   // CONCEPT: imaginația creatoare, fixitatea funcțională
   { runda: 3, tip: "termen", timp: 15,
     intrebare: "Wilbur Wright a răsucit în mâini o cutie de carton și a văzut în ea o aripă. Ce capcană a minții a învins?",
-    variante: ["Euristica disponibilității","Compararea socială","Vibrația fantomă","Fixitatea funcțională"], corect: 3,
+    variante: ["Euristica disponibilității","Compararea socială","Fixitatea funcțională","Vibrația fantomă"], corect: 2,
     explicatie: "**Fixitatea funcțională**: vezi un obiect doar la ce folosește de obicei. Wilbur n-a văzut o cutie, a văzut o aripă: așa lucrează **imaginația creatoare**." },
 
   // SURSA: Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (afectivitatea: clasificarea trăirilor afective)
   // CONCEPT: emoția și afectul
   { runda: 3, tip: "termen", timp: 15,
     intrebare: "Panica bruscă la o turbulență puternică: scurtă, foarte intensă, greu de controlat. Ce fel de trăire afectivă e?",
-    variante: ["Sentimentul","Dispoziția","Afectul","Pasiunea"], corect: 2,
+    variante: ["Sentimentul","Afectul","Dispoziția","Pasiunea"], corect: 1,
     explicatie: "**Afectul**: scurt și foarte intens. Frica obișnuită dinaintea zborului e o **emoție**: trăire afectivă scurtă, de intensitate moderată, la o situație anume." },
 
   // SURSA: Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (afectivitatea: emoții, dispoziții, sentimente, pasiuni)
@@ -334,7 +359,7 @@ const INTREBARI = [
   //        Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (temperamentul, caracterul)
   // CONCEPT: temperamentul
   { runda: 3, tip: "termen", timp: 15,
-    intrebare: "Wilbur, „calm și sigur pe el”; Orville, „mai impulsiv”. Ce latură a personalității descrie ritmul și energia reacțiilor?",
+    intrebare: "Wilbur, „echilibrat și sigur pe el”; Orville, „mai impulsiv”. Ce latură a personalității descrie ritmul și energia reacțiilor?",
     variante: ["Caracterul","Temperamentul","Aptitudinile","Inteligența"], corect: 1,
     explicatie: "**Temperamentul**: ritmul și energia cu care reacționăm; nu e nici bun, nici rău. Lenea sau hărnicia țin de **caracter**, nu de temperament." },
 
@@ -344,7 +369,7 @@ const INTREBARI = [
   { runda: 3, tip: "grila", timp: 15,
     intrebare: "Înainte de un zbor de probă sau de o teză, cât de motivat e cel mai bine să fii?",
     variante: ["La maximum, cât mai stresat","Deloc, complet relaxat","Moderat: nici prea puțin, nici prea mult","Nu contează deloc"], corect: 2,
-    explicatie: "**Optimul motivațional** (legea Yerkes–Dodson, o regulă generală): prea puțin și te plictisești, prea mult și intri în panică. La mijloc îți iese cel mai bine." },
+    explicatie: "**Optimul motivațional** (legea Yerkes–Dodson, 1908, din experimente pe șoareci; e o regulă generală, nu o lege exactă): prea puțin și te plictisești, prea mult și intri în panică. La mijloc îți iese cel mai bine; la sarcinile grele, optimul e puțin mai jos." },
 
   // ---------------- RUNDA 4: SMARTPHONE-UL · ATENȚIA ----------------
   // SURSA: Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (formele atenției)
@@ -352,21 +377,21 @@ const INTREBARI = [
   // CONCEPT: atenția involuntară
   { runda: 4, tip: "grila", timp: 15, scurt: true,
     intrebare: "Telefonul vibrează pe bancă și te uiți la el fără să vrei. Ce fel de atenție e asta?",
-    variante: ["Atenția voluntară","Atenția involuntară","Atenția postvoluntară","Nu e atenție, e memorie"], corect: 1,
+    variante: ["Atenția involuntară","Atenția voluntară","Atenția postvoluntară","Nu e atenție, e memorie"], corect: 0,
     explicatie: "**Atenția involuntară**: pornește singură, fără efort, la un stimul nou sau puternic. Repetat (jumătate dintre tineri ridică telefonul de 51 de ori pe zi sau mai des), gestul devine **deprindere**." },
 
   // SURSA: Drouin, Kaiser și Miller (2012), Computers in Human Behavior 28 https://doi.org/10.1016/j.chb.2012.03.013
   // CONCEPT: vibrația fantomă (percepția) · amuzantă
   { runda: 4, tip: "termen", timp: 15, scurt: true,
     intrebare: "Simți telefonul vibrând în buzunar, îl scoți și... nimic, niciun mesaj. Cum se numește?",
-    variante: ["Telepatia","FOMO","Phubbing","Vibrația fantomă"], corect: 3,
+    variante: ["Telepatia","FOMO","Vibrația fantomă","Phubbing"], corect: 2,
     explicatie: "**Vibrația fantomă**, o eroare a **percepției**: creierul care așteaptă un mesaj ia orice furnicătură drept vibrație. 89 din 100 de studenți au simțit-o (2012). Creierul tău tocmai te-a păcălit." },
 
   // SURSA: Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (formele atenției)
   // CONCEPT: atenția postvoluntară
   { runda: 4, tip: "grila", timp: 15,
     intrebare: "Începi tema la mate cu efort, dar după 20 de minute te prinde și lucrezi fără să te forțezi. Ce atenție e?",
-    variante: ["Atenția involuntară","Atenția voluntară","Atenția postvoluntară","Atenția distributivă"], corect: 2,
+    variante: ["Atenția postvoluntară","Atenția involuntară","Atenția voluntară","Atenția distributivă"], corect: 0,
     explicatie: "**Atenția postvoluntară**: pornește voluntar, cu efort, apoi se menține prin interes, fără efort. E cea mai bună pentru învățat." },
 
   // SURSA: Rubinstein, Meyer și Evans (2001); APA, „Multitasking: Switching costs” https://www.apa.org/topics/research/multitasking
@@ -374,8 +399,8 @@ const INTREBARI = [
   // CONCEPT: mobilitatea și distributivitatea atenției
   { runda: 4, tip: "grila", timp: 15,
     intrebare: "Faci tema la română și scrii pe WhatsApp „în același timp”. Ce face, de fapt, atenția?",
-    variante: ["Sare de la una la alta și pierde timp","Le face pe amândouă perfect","Se dublează, ca un procesor","Doarme pe jumătate"], corect: 0,
-    explicatie: "**Mobilitatea atenției**: sare de la o sarcină la alta, iar fiecare salt costă timp și greșeli. **Distributivitatea** merge doar dacă una dintre activități e automată, ca mersul." },
+    variante: ["Le face pe amândouă perfect","Se dublează, ca un procesor","Doarme pe jumătate","Sare de la una la alta și pierde timp"], corect: 3,
+    explicatie: "**Mobilitatea atenției**: sare de la o sarcină la alta, iar fiecare salt costă timp și greșeli. **Distributivitatea** merge mai ales când una dintre activități e automată, ca mersul." },
 
   // SURSA: Chotpitayasunondh și Douglas (2018), Journal of Applied Social Psychology 48(6) https://kar.kent.ac.uk/65777
   // CONCEPT: relațiile interpersonale, nevoia de apartenență
@@ -389,28 +414,42 @@ const INTREBARI = [
   { runda: 4, tip: "termen", timp: 15,
     intrebare: "Vezi pe Instagram vacanța „perfectă” a unei colege și te simți mai prost. Ce fel de comparare e asta?",
     variante: ["Compararea socială descendentă","Compararea socială ascendentă","Fixitatea funcțională","Euristica disponibilității"], corect: 1,
-    explicatie: "**Compararea socială ascendentă**: te compari cu cineva care pare mai bine ca tine. Pe rețele vezi doar cele mai bune poze ale altora, iar asta îți poate scădea **imaginea de sine**." },
+    explicatie: "**Compararea socială ascendentă**: te compari cu cineva care pare s-o ducă mai bine decât tine. Pe rețele vezi doar cele mai bune poze ale altora, iar asta îți poate scădea **imaginea de sine**." },
 
   // SURSA: Skinner, programele de întărire https://www.simplypsychology.org/schedules-of-reinforcement.html
-  //        Harvard SITN (2018) https://sitn.hms.harvard.edu/flash/2018/dopamine-smartphones-battle-time/
+  //        APA Dictionary, efectul întăririi parțiale https://dictionary.apa.org/partial-reinforcement-effect
   // CONCEPT: recompensa variabilă
   { runda: 4, tip: "grila", timp: 15,
-    intrebare: "Ce aparat te ține agățat cu același truc al recompensei ca notificările și scroll-ul?",
+    intrebare: "Ce aparat ține oamenii agățați cu același truc al recompensei ca notificările și scrollul?",
     variante: ["Păcănelele","Automatul de cafea","Cântarul din baie","Ceasul deșteptător"], corect: 0,
-    explicatie: "**Recompensa variabilă**: câștigi uneori, la întâmplare, deci mai încerci o dată. Automatul de cafea îți dă de fiecare dată, așa că pleci liniștit de lângă el." },
+    explicatie: "**Recompensa variabilă**: jucătorul câștigă uneori, la întâmplare, deci mai încearcă o dată. Automatul de cafea dă cafea de fiecare dată, așa că nimeni nu rămâne agățat de el." },
+
+  // SURSA: Goodyear și colegii (2025), „SMART Schools”, The Lancet Regional Health – Europe 51:101211 https://doi.org/10.1016/j.lanepe.2025.101211
+  // CONCEPT: gândirea critică, telefonul la școală
+  { runda: 4, tip: "grila", timp: 15,
+    intrebare: "Un studiu din 2025: 30 de școli din Anglia, unele cu telefonul interzis. Ce s-a schimbat la elevii cu interdicție?",
+    variante: ["Elevi mult mai fericiți","Mai puțin telefon la școală, la fel acasă","Renunțau la rețele și acasă","Nicio diferență, nici măcar la școală"], corect: 1,
+    explicatie: "**Gândire critică**: la școală, elevii au stat cu vreo 40 de minute mai puțin pe telefon, dar acasă și în weekend la fel de mult, iar starea de bine n-a fost diferită. Regula singură nu schimbă un obicei." },
+
+  // SURSA: Dekker, Baumgartner, Sumter și Ohme (2024), „Beyond the Buzz”, Media Psychology 28(1) https://doi.org/10.1080/15213269.2024.2334025
+  // CONCEPT: deprinderea, notificările · amuzantă
+  { runda: 4, tip: "af", timp: 15,
+    intrebare: "Dacă îți oprești toate notificările o săptămână, ajungi să verifici telefonul mult mai rar.",
+    corect: false,
+    explicatie: "**Fals.** Într-un experiment din 2024 cu 205 oameni, verificările și timpul pe ecran au rămas la fel, iar teama de a rata ceva (**FOMO**) a crescut. Verificatul a rămas la fel de des și fără semnal, ca o **deprindere**." },
 
   // ---------------- RUNDA 5: PĂCĂLEȘTE-ȚI CREIERUL (live, pe echipe) ----------------
   // SURSA: Stroop (1935), Journal of Experimental Psychology 18(6); APA https://www.apa.org/research-practice/conduct-research/stroop-effect
   // CONCEPT: efectul Stroop, atenția voluntară · amuzantă
   { runda: 5, tip: "live", timp: 30, scurt: true,
-    intrebare: "Câte un voluntar din fiecare echipă: spune CULOAREA fiecărui cuvânt, nu cuvântul. Cine termină fără greșeală, mai repede?",
+    intrebare: "Câte un voluntar din fiecare echipă: spune CULOAREA fiecărui cuvânt, nu cuvântul. Cine termină mai repede și fără greșeală?",
     vizual: "<svg viewBox=\"0 0 1440 420\" class=\"viz\" role=\"img\" aria-label=\"Cuvinte colorate\"><text x=\"180\" y=\"100\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#34d399\">ROȘU</text><text x=\"540\" y=\"100\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#38c6f4\">GALBEN</text><text x=\"900\" y=\"100\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#c084fc\">VERDE</text><text x=\"1260\" y=\"100\" text-anchor=\"middle\" font-size=\"64\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#ffd23f\">ALBASTRU</text><text x=\"180\" y=\"230\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#ff5c5c\">MOV</text><text x=\"540\" y=\"230\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#ffd23f\">VERDE</text><text x=\"900\" y=\"230\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#38c6f4\">ROȘU</text><text x=\"1260\" y=\"230\" text-anchor=\"middle\" font-size=\"64\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#c084fc\">ALBASTRU</text><text x=\"180\" y=\"360\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#ff5c5c\">GALBEN</text><text x=\"540\" y=\"360\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#34d399\">MOV</text><text x=\"900\" y=\"360\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#ffd23f\">ROȘU</text><text x=\"1260\" y=\"360\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#38c6f4\">VERDE</text></svg>",
-    explicatie: "**Efectul Stroop**: cititul e o **deprindere**, merge singur. Ca să spui culoarea, îl oprești cu **atenția voluntară**, cu efort. Punctul: echipa voluntarului mai rapid și fără greșeli." },
+    explicatie: "**Efectul Stroop**: cititul e o **deprindere**, merge singur. Ca să spui culoarea, îl oprești cu **atenția voluntară**, cu efort. Punctul îl ia echipa voluntarului care termină mai repede și fără greșeli." },
 
   // SURSA: Müller-Lyer (1889) https://en.wikipedia.org/wiki/M%C3%BCller-Lyer_illusion
   // CONCEPT: iluzia Müller-Lyer (percepția) · amuzantă
   { runda: 5, tip: "live", timp: 15, scurt: true,
-    intrebare: "Care linie e mai lungă: A sau B? Fiecare echipă votează, apoi măsurăm.",
+    intrebare: "Care linie e mai lungă: A, B sau sunt egale? Fiecare echipă votează, apoi măsurăm.",
     vizual: "<svg viewBox=\"0 0 1000 420\" class=\"viz\" role=\"img\" aria-label=\"Două linii cu săgeți\"><line x1=\"200\" y1=\"110\" x2=\"800\" y2=\"110\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M200 110 l70 -60 M200 110 l70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M800 110 l-70 -60 M800 110 l-70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><line x1=\"200\" y1=\"310\" x2=\"800\" y2=\"310\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M200 310 l-70 -60 M200 310 l-70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M800 310 l70 -60 M800 310 l70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"90\" y=\"126\" font-size=\"48\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">A</text><text x=\"90\" y=\"326\" font-size=\"48\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">B</text></svg>",
     vizualRaspuns: "<svg viewBox=\"0 0 1000 420\" class=\"viz\" role=\"img\" aria-label=\"Două linii cu săgeți\"><line x1=\"200\" y1=\"110\" x2=\"800\" y2=\"110\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M200 110 l70 -60 M200 110 l70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M800 110 l-70 -60 M800 110 l-70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><line x1=\"200\" y1=\"310\" x2=\"800\" y2=\"310\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M200 310 l-70 -60 M200 310 l-70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M800 310 l70 -60 M800 310 l70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"90\" y=\"126\" font-size=\"48\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">A</text><text x=\"90\" y=\"326\" font-size=\"48\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">B</text><line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"390\" stroke=\"#ffd23f\" stroke-width=\"6\" stroke-dasharray=\"16 12\"/><line x1=\"800\" y1=\"30\" x2=\"800\" y2=\"390\" stroke=\"#ffd23f\" stroke-width=\"6\" stroke-dasharray=\"16 12\"/></svg>",
     explicatie: "Sunt **egale**! Săgețile păcălesc **percepția** (iluzia Müller-Lyer, 1889). Punct pentru echipa care a zis „egale”." },
@@ -418,7 +457,7 @@ const INTREBARI = [
   // SURSA: Iluzia Ebbinghaus (Titchener) https://en.wikipedia.org/wiki/Ebbinghaus_illusion
   // CONCEPT: iluzia Ebbinghaus (percepția)
   { runda: 5, tip: "live", timp: 15,
-    intrebare: "Care cerc portocaliu e mai mare: A sau B?",
+    intrebare: "Care cerc portocaliu e mai mare: A, B sau sunt egale?",
     vizual: "<svg viewBox=\"0 -60 1100 600\" class=\"viz\" role=\"img\" aria-label=\"Două cercuri portocalii, unul înconjurat de cercuri mici, altul de cercuri mari\"><circle cx=\"410\" cy=\"210\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"355\" cy=\"305.2627944162882\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"245.00000000000003\" cy=\"305.2627944162883\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"190\" cy=\"210\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"244.99999999999994\" cy=\"114.73720558371177\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"355\" cy=\"114.73720558371176\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"300\" cy=\"210\" r=\"60\" fill=\"#ff8a1f\"/><circle cx=\"975\" cy=\"210\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"854.0779740156158\" cy=\"376.43489035165186\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"658.4220259843842\" cy=\"312.86241915118285\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"658.4220259843842\" cy=\"107.13758084881722\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"854.0779740156157\" cy=\"43.56510964834811\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"800\" cy=\"210\" r=\"60\" fill=\"#ff8a1f\"/><text x=\"300\" y=\"500\" text-anchor=\"middle\" font-size=\"40\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">A</text><text x=\"800\" y=\"500\" text-anchor=\"middle\" font-size=\"40\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">B</text></svg>",
     vizualRaspuns: "<svg viewBox=\"0 -60 1100 600\" class=\"viz\" role=\"img\" aria-label=\"Două cercuri portocalii, unul înconjurat de cercuri mici, altul de cercuri mari\"><circle cx=\"410\" cy=\"210\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"355\" cy=\"305.2627944162882\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"245.00000000000003\" cy=\"305.2627944162883\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"190\" cy=\"210\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"244.99999999999994\" cy=\"114.73720558371177\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"355\" cy=\"114.73720558371176\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"300\" cy=\"210\" r=\"60\" fill=\"#ff8a1f\"/><circle cx=\"975\" cy=\"210\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"854.0779740156158\" cy=\"376.43489035165186\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"658.4220259843842\" cy=\"312.86241915118285\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"658.4220259843842\" cy=\"107.13758084881722\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"854.0779740156157\" cy=\"43.56510964834811\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"800\" cy=\"210\" r=\"60\" fill=\"#ff8a1f\"/><line x1=\"240\" y1=\"210\" x2=\"360\" y2=\"210\" stroke=\"#ffd23f\" stroke-width=\"8\"/><line x1=\"740\" y1=\"210\" x2=\"860\" y2=\"210\" stroke=\"#ffd23f\" stroke-width=\"8\"/><text x=\"300\" y=\"500\" text-anchor=\"middle\" font-size=\"40\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">A</text><text x=\"800\" y=\"500\" text-anchor=\"middle\" font-size=\"40\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">B</text></svg>",
     explicatie: "Sunt **egale**. **Percepția** judecă mărimea după ce e în jur: lângă cercuri mari, cercul pare mic. Punct pentru echipa care a zis „egale”." },
@@ -479,7 +518,7 @@ const INTREBARI = [
   { runda: "departajare", tip: "numar", timp: 20,
     intrebare: "Ebbinghaus și-a reînvățat listele după o zi. Câte procente din efortul de la început a „economisit”?",
     raspuns: 34, unitate: "% (33,7%)",
-    explicatie: "**Doar vreo 34%**: cam două treimi din muncă a fost de refăcut. **Curba uitării**: uiți repede în primele ore, apoi tot mai încet. Repetarea o oprește." }
+    explicatie: "**Doar vreo 34%**: cam două treimi din muncă a fost de refăcut. **Curba uitării**: uiți repede în primele ore, apoi tot mai încet. Repetarea o încetinește." }
 
 ];
 const RUNDE = {
@@ -504,12 +543,13 @@ const RUNDE = {
   </div>
   <div class="moduri" id="moduri">
     <button class="mod ales" data-mod="scurt">Joc scurt<small>12 întrebări · ~5 minute</small></button>
-    <button class="mod" data-mod="complet">Joc complet<small>toate rundele · ~15 minute</small></button>
+    <button class="mod" data-mod="complet">Joc complet<small>toate rundele · ~15–18 minute</small></button>
   </div>
   <button class="btn-mare" id="btnStart">Începe jocul</button>
   <div class="runde-alege" id="rundeAlege"><span>sau doar o rundă:</span></div>
   <div class="runde-alege"><button class="btn-mic" id="btnContinua" style="display:none">Continuă jocul salvat</button><button class="btn-mic" id="btnEcranStart">Ecran complet (F)</button></div>
   <div class="taste">
+    <b>Atinge răspunsul</b> spus de echipă: vezi pe loc dacă e corect sau greșit, apoi dă punctul cu +1<br>
     <b>Spațiu</b> pornește timpul / arată răspunsul / mergi mai departe &nbsp; <b>&rarr;</b> următoarea &nbsp; <b>&larr;</b> înapoi<br>
     <b>1</b> punct stânga &nbsp; <b>2</b> punct dreapta &nbsp; <b>Shift+1</b> / <b>Shift+2</b> scade un punct &nbsp; <b>F</b> ecran complet &nbsp; <b>S</b> sunet
   </div>
@@ -763,7 +803,7 @@ function afiseazaIntrebare(){
   $("tipIntrebare").textContent = TIP_ETICHETA[q.tip];
   const sp = $("specialIntrebare");
   sp.className = "special" + (q.special === "dublu" ? " dublu" : q.special === "profesoara" ? " prof" : "");
-  sp.textContent = q.special === "dublu" ? "DUBLU SAU NIMIC" : q.special === "profesoara" ? "PROVOCARE PENTRU PROFESOARĂ" : "";
+  sp.textContent = q.special === "dublu" ? "DUBLU SAU NIMIC" : q.special === "profesoara" ? "PROVOCARE PENTRU DOAMNA PROFESOARĂ" : "";
   $("textIntrebare").textContent = q.intrebare;
   $("explicatie").className = "explicatie"; $("explicatie").innerHTML = "";
   $("pariu").className = "pariu" + (q.special === "profesoara" ? " vizibil" : "");
@@ -791,6 +831,8 @@ function afiseazaIntrebare(){
     v.className = "variante" + (q.tip === "af" ? " af" : "");
     v.innerHTML = lista.map((t,i) =>
       '<div class="varianta" data-i="'+i+'">'+(q.tip === "af" ? "" : '<span class="lit">'+"ABCD"[i]+'</span>')+'<span>'+esc(t)+'</span></div>').join("");
+    // atingi răspunsul spus de echipă: se vede pe loc dacă e corect sau greșit
+    v.querySelectorAll(".varianta").forEach(e => { e.onclick = () => dezvaluie(+e.dataset.i); });
   }
   actualizeazaCron();
   actualizeazaButon();
@@ -872,8 +914,9 @@ function actualizeazaButon(){
 }
 
 /* ---------- RĂSPUNSUL ---------- */
-function dezvaluie(){
+function dezvaluie(ales){
   if (S.faza === "dezvaluit") return;
+  let gresitAles = false;
   opresteCron();
   S.faza = "dezvaluit";
   const q = curenta();
@@ -905,9 +948,18 @@ function dezvaluie(){
     const idx = q.tip === "af" ? (q.corect ? 0 : 1) : q.corect;
     $("variante").classList.add("dezvaluit");
     const c = document.querySelector('.varianta[data-i="'+idx+'"]');
-    if (c) c.classList.add("corect");
+    if (c) { c.classList.add("corect"); c.insertAdjacentHTML("beforeend", '<span class="semn">✓ CORECT</span>'); }
+    const litera = q.tip === "af" ? (q.corect ? "ADEVĂRAT" : "FALS") : "ABCD"[idx];
+    if (typeof ales === "number" && ales !== idx) {
+      const g = document.querySelector('.varianta[data-i="'+ales+'"]');
+      if (g) { g.classList.add("gresit"); g.insertAdjacentHTML("beforeend", '<span class="semn">✗ GREȘIT</span>'); }
+      gresitAles = true;
+      mesaj("Greșit! Corect e " + litera);
+    } else if (typeof ales === "number") {
+      mesaj("Corect! Apasă +" + puncte() + " la echipa care a răspuns");
+    }
   }
-  SUNET.corect();
+  if (gresitAles) SUNET.gresit(); else SUNET.corect();
   $("explicatie").innerHTML = bold(q.explicatie);
   $("explicatie").classList.add("vizibil");
   actualizeazaButon();
@@ -1110,6 +1162,6 @@ window.__duel = { S, INTREBARI };
 })();
 </script>
 <a class="inapoi-prez" href="../index.html" title="Înapoi la prezentare">&larr; Prezentarea</a>
-<style>.inapoi-prez{position:fixed;left:.8vw;top:.8vh;z-index:60;font:700 clamp(13px,1.2vw,18px) "Segoe UI",Arial,sans-serif;color:#c9d1ee;background:#1d2754;padding:.5em .9em;border-radius:10px;text-decoration:none;opacity:.85;min-height:60px;min-width:60px;display:flex;align-items:center;touch-action:manipulation}.inapoi-prez:hover{opacity:1}body:not(:has(#start.activ)):not(:has(#final.activ)) .inapoi-prez{display:none}.colt a.inapoi-colt{position:relative;display:flex;align-items:center;min-width:60px;min-height:40px;font-size:clamp(11px,1vw,1.39vh);font-weight:700;padding:.25em .6em;border-radius:8px;background:#1d2754;color:#c9d1ee;opacity:.75;text-decoration:none;touch-action:manipulation}.colt a.inapoi-colt::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-22px}</style>
+<style>.inapoi-prez{position:fixed;left:.8vw;top:.8vh;z-index:60;font:700 clamp(13px,1.2vw,18px) "Segoe UI",Arial,sans-serif;color:#c9d1ee;background:#1d2754;padding:.5em .9em;border-radius:10px;text-decoration:none;opacity:.85;min-height:60px;min-width:60px;display:flex;align-items:center;touch-action:manipulation}.inapoi-prez:hover{opacity:1}body:not(:has(#start.activ)):not(:has(#final.activ)) .inapoi-prez{display:none}.colt a.inapoi-colt{position:relative;display:flex;align-items:center;min-width:60px;min-height:40px;font-size:clamp(11px,1vw,1.39vh);font-weight:700;padding:.25em .6em;border-radius:8px;background:#1d2754;color:#c9d1ee;opacity:.75;text-decoration:none;touch-action:manipulation}.colt a.inapoi-colt::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-22px}body:has(#final.activ) .colt a.inapoi-colt{display:none}</style>
 </body>
 </html>
