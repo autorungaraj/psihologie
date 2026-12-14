@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fișa clasei: Update la creier</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; touch-action: manipulation; -webkit-touch-callout: none; }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 10.2pt;
+    line-height: 1.33;
+    color: #000;
+    background: #fff;
+  }
+  .pagina {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 14mm 15mm;
+    background: #fff;
+  }
+  header {
+    border-bottom: 2.5pt solid #000;
+    padding-bottom: 2.5mm;
+    margin-bottom: 4mm;
+  }
+  h1 { font-size: 19pt; margin: 0 0 1mm; letter-spacing: -0.2pt; }
+  .sub { font-size: 10pt; margin: 0; display: flex; justify-content: space-between; gap: 6mm; }
+  .nume { white-space: nowrap; }
+  .linie { display: inline-block; border-bottom: 1pt solid #000; min-width: 52mm; height: 1em; vertical-align: baseline; }
+  h2 {
+    font-size: 12pt;
+    margin: 0 0 2mm;
+    padding: 1mm 2.5mm;
+    border: 1.2pt solid #000;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.6pt;
+  }
+  ol { margin: 0; padding-left: 7mm; }
+  .termeni li { margin: 0 0 1.1mm; }
+  .termeni b { font-weight: 700; }
+  section { margin-bottom: 5mm; }
+  .intrebari li {
+    margin: 0 0 4.5mm;
+    padding-left: 1mm;
+  }
+  .intrebari .inv { font-weight: 700; }
+  .gol {
+    display: inline-block;
+    border-bottom: 1pt dotted #000;
+    min-width: 38mm;
+    height: 1.1em;
+    vertical-align: baseline;
+  }
+  .gol.scurt { min-width: 14mm; }
+  footer {
+    border-top: 1pt solid #000;
+    padding-top: 2.5mm;
+    font-style: italic;
+    text-align: center;
+    font-size: 10.6pt;
+  }
+  @media screen {
+    body { background: #ddd; }
+    .pagina { margin: 8mm auto; box-shadow: 0 0 4mm rgba(0,0,0,0.25); }
+  }
+  .unelte { position: fixed; left: 10px; top: 10px; display: flex; gap: 8px; z-index: 5; }
+  .unelte a, .unelte button { font: 700 18px "Segoe UI", Arial, sans-serif; color: #fff; background: #1E2A52; border: 0; border-radius: 10px; padding: 0 20px; min-height: 60px; touch-action: manipulation; -webkit-user-select: none; user-select: none; display: flex; align-items: center; text-decoration: none; cursor: pointer; }
+  @media print {
+    .unelte { display: none !important; }
+    body { background: #fff; -webkit-print-color-adjust: economy; print-color-adjust: economy; }
+    .pagina { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+    section, li, footer { break-inside: avoid; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="unelte"><a class="inapoi-prez" href="../index.html">&larr; Prezentarea</a><button type="button" onclick="window.print()">Tipărește fișa</button><button type="button" id="ecran">Ecran complet</button></div>
+<script>
+document.getElementById("ecran").onclick = function(){ var d = document, el = d.documentElement; if (!d.fullscreenElement && !d.webkitFullscreenElement) { var f = el.requestFullscreen || el.webkitRequestFullscreen; if (f) { try { var p = f.call(el); if (p && p.catch) p.catch(function(){}); } catch(e){} } } else { var x = d.exitFullscreen || d.webkitExitFullscreen; if (x) x.call(d); } };
+document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+</script>
+<div class="pagina">
+
+  <header>
+    <h1>Update la creier: 4 invenții care ne-au schimbat mintea</h1>
+    <p class="sub"><span><b>Fișa clasei</b> · Psihologie, clasa a X-a</span><span class="nume">Nume: <span class="linie"></span></span></p>
+  </header>
+
+  <section class="termeni">
+    <h2>Cei 12 termeni-cheie</h2>
+    <ol>
+      <li><b>Percepția</b>: creierul pune la un loc ce prind simțurile și recunoaște obiectul întreg, cât timp acesta acționează asupra simțurilor.</li>
+      <li><b>Memoria</b>: întipărim, păstrăm și reactualizăm informații; cea de scurtă durată ține câteva lucruri câteva secunde, cea de lungă durată, ani.</li>
+      <li><b>Gândirea</b>: comparăm, legăm și tragem concluzii, ca să înțelegem și să rezolvăm probleme.</li>
+      <li><b>Imaginația</b>: mintea combină ce știe și creează imagini și proiecte noi, ale unor lucruri care încă nu există (un procedeu: analogia).</li>
+      <li><b>Limbajul</b>: folosim limba ca să comunicăm și ca să gândim.</li>
+      <li><b>Motivația</b>: motivele care pornesc și susțin ce facem: din plăcerea lucrului în sine (intrinsecă) sau pentru o răsplată (extrinsecă).</li>
+      <li><b>Voința</b>: ne propunem conștient un scop și învingem obstacolele până îl atingem; perseverența e o calitate a ei, încăpățânarea un defect.</li>
+      <li><b>Emoția</b>: trăire afectivă scurtă, de intensitate moderată, la o situație anume (frica dinaintea zborului); scurtă și foarte intensă, e afect (panica).</li>
+      <li><b>Atenția</b>: orientarea și concentrarea minții pe un lucru: involuntară (fără efort), voluntară (cu efort) sau postvoluntară.</li>
+      <li><b>Creativitatea</b>: capacitatea de a produce ceva nou, original și valoros; se sprijină pe imaginația creatoare.</li>
+      <li><b>Personalitatea</b>: felul de a fi al unui om, relativ stabil: temperamentul (ritmul și energia, nici bun, nici rău), aptitudinile, caracterul.</li>
+      <li><b>Relațiile interpersonale</b>: legăturile psihologice directe și conștiente dintre oameni: cooperare, competiție, conflict.</li>
+    </ol>
+  </section>
+
+  <section class="intrebari">
+    <h2>Completează în timpul prezentării</h2>
+    <ol>
+      <li><span class="inv">Tiparul.</span> Din cele 10 cuvinte am ținut minte cel mai bine primul și <span class="gol"></span>. Memoria de scurtă durată păstrează cam <span class="gol scurt"></span> ± 2 elemente deodată (Miller, 1956).</li>
+      <li><span class="inv">Becul.</span> Lumina de seară frânează <span class="gol"></span>, hormonul care ne pregătește de somn.</li>
+      <li><span class="inv">Avionul.</span> Ne e mai frică de avion decât de mașină pentru că ne amintim ușor accidentele dramatice: euristica <span class="gol"></span>. Riscul <span class="gol"></span> nu e riscul real.</li>
+      <li><span class="inv">Smartphone-ul.</span> Telefonul vibrează și mă uit la el fără să vreau: atenția <span class="gol"></span>. Când sar de la o sarcină la alta folosesc <span class="gol"></span> atenției.</li>
+    </ol>
+  </section>
+
+  <footer>
+    Dacă ai completat fișa fără să te uiți o dată la telefon, atenția ta voluntară tocmai a câștigat cu 1–0 în fața notificărilor.
+  </footer>
+
+</div>
+</body>
+</html>

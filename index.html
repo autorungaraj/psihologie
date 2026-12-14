@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Update la creier: 4 invenții care ne-au schimbat mintea</title>
+<style>
+:root{
+  --cerneala:#0F1630; --card:#1E2A52; --alb:#FFFFFF; --cardalb:#EEF1F8; --gri-alb:#4A5578; --gri-inchis:#B8C2E0;
+  --tipar:#FF8A4C; --bec:#FFC83D; --avion:#38C6F4; --telefon:#B18CFF; --corect:#34D399;
+  --tipar-a:#B4410B; --bec-a:#8F5A00; --avion-a:#0B6E99; --telefon-a:#6D3FD6;
+  --stanga:#38C6F4; --dreapta:#FF5C8A; --aur:#FFC83D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#070b1c;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--alb);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button,a{touch-action:manipulation}
+svg{-webkit-user-drag:none}
+button{font-family:inherit;cursor:pointer;border:0}
+b,strong{font-weight:800}
+.negru{font-family:"Segoe UI Black","Segoe UI",system-ui,Arial,sans-serif;font-weight:900}
+
+/* ---------- scena 16:9, scalată ---------- */
+#scena{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:var(--cerneala)}
+.slide{position:absolute;inset:0;display:none;overflow:hidden}
+.slide.activ{display:block;animation:intra .28s ease-out}
+@keyframes intra{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.slide.inapoi.activ{animation-name:intraS}
+@keyframes intraS{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.inchis{background:var(--cerneala);color:var(--alb)}
+.deschis{background:var(--alb);color:var(--cerneala)}
+.abs{position:absolute}
+.fit{overflow:hidden}
+
+/* firul vizual: cele 4 puncte */
+.fir{position:absolute;right:90px;top:62px;display:flex;gap:14px;align-items:center}
+.fir i{display:block;width:26px;height:26px;border-radius:50%}
+.fir i.mic{width:16px;height:16px;opacity:.9}
+.deschis .fir i.mic{opacity:.45}
+
+.kicker{font-size:28px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.insigna{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border-radius:26px;font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cerneala);white-space:nowrap}
+.insigna svg{width:32px;height:32px;flex:0 0 32px}
+
+/* ---------- coperta ---------- */
+.coperta .kicker{left:110px;top:150px;color:var(--bec)}
+.coperta h1{left:104px;top:205px;width:840px;font-size:136px;line-height:1.02;letter-spacing:-.01em}
+.coperta .sub{left:110px;top:510px;width:820px;font-size:50px;font-weight:700;line-height:1.15}
+.coperta .r3{left:110px;top:650px;width:820px;font-size:38px;color:var(--gri-inchis);font-style:italic}
+.coperta svg{position:absolute;left:930px;top:110px;width:600px;height:600px}
+
+/* ---------- mâini ---------- */
+.maini h2{left:110px;top:70px;width:1250px;height:112px;font-size:96px;white-space:nowrap}
+.maini .q{left:110px;top:190px;width:1250px;font-size:52px;font-weight:700;line-height:1.15}
+.maini .rand{left:110px;width:1380px;height:136px;border-radius:30px;background:var(--card);display:flex;align-items:center;gap:40px;padding:0 44px}
+.maini .rand .cerc{width:104px;height:104px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.maini .rand .cerc svg{width:70px;height:70px}
+.maini .rand span{font-size:54px;font-weight:700;line-height:1.1}
+.maini .mana{position:absolute;right:110px;top:62px;width:120px;height:120px}
+
+/* ---------- firul roșu ---------- */
+.fir-s h2{left:100px;top:56px;width:1250px;font-size:62px;line-height:1.08}
+.fir-s .linie{left:180px;top:271px;width:1240px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--tipar),var(--bec),var(--avion),var(--telefon))}
+.fir-s .col{top:200px;width:330px;text-align:center}
+.fir-s .col .cerc{width:150px;height:150px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;border:10px solid #fff}
+.fir-s .col .cerc svg{width:92px;height:92px}
+.fir-s .col .an{margin-top:8px;font-size:32px;font-weight:800}
+.fir-s .col .nume{font-size:40px;line-height:1.1}
+.fir-s .col .cardul{margin-top:12px;background:var(--cardalb);border-radius:24px;padding:14px 18px;text-align:left;font-size:30px;line-height:1.2}
+.fir-s .col .cardul div+div{margin-top:8px}
+.fir-s .col .cardul em{font-style:normal;font-weight:800;font-size:25px;letter-spacing:.08em;text-transform:uppercase;display:block;color:var(--gri-alb)}
+
+/* ---------- reguli ---------- */
+.reguli h2{left:100px;top:60px;font-size:76px}
+.reguli ul{left:100px;top:210px;width:860px;list-style:none}
+.reguli li{display:flex;gap:24px;align-items:flex-start;font-size:36px;line-height:1.22;margin-bottom:30px}
+.reguli li i{flex:0 0 auto;width:22px;height:22px;border-radius:50%;margin-top:13px}
+.panouri{display:flex;gap:26px}
+.reguli .panouri{position:absolute;left:1010px;top:200px}
+.panou{width:240px;border-radius:30px;background:var(--card);padding:24px 14px 18px;text-align:center}
+.panou .n{font-size:32px;font-weight:900;letter-spacing:.06em}
+.panou .v{font-size:150px;line-height:1.05;font-weight:900}
+.panou .plus{width:100%;height:96px;border-radius:22px;font-size:40px;font-weight:900;color:var(--cerneala)}
+.panou .minus{margin-top:12px;width:100%;height:64px;border-radius:18px;font-size:28px;font-weight:800;background:#2b3a6e;color:var(--gri-inchis)}
+.panou.s .n{color:var(--stanga)} .panou.s .plus{background:var(--stanga)}
+.panou.d .n{color:var(--dreapta)} .panou.d .plus{background:var(--dreapta)}
+.reguli .nota{left:1010px;top:690px;width:506px;font-size:24px;color:var(--gri-inchis);line-height:1.3}
+
+/* ---------- deschiderea unei invenții ---------- */
+.desch .nr{left:84px;top:22px;font-size:190px;line-height:1}
+.desch .kicker{left:350px;top:58px;color:var(--gri-inchis);font-size:26px}
+.desch h2{left:346px;top:92px;font-size:104px;line-height:1.05;width:880px}
+.desch .an{left:350px;top:222px;font-size:36px;color:var(--gri-inchis)}
+.desch .an b{font-weight:800}
+.desch .ilustr{position:absolute;left:1270px;top:30px;width:250px;height:250px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center}
+.desch .ilustr svg{width:160px;height:160px}
+.cardul-mare{position:absolute;left:84px;top:300px;width:1432px;height:500px;border-radius:34px;background:var(--card);padding:28px 40px}
+.cardul-mare .insigna{position:absolute;left:40px;top:28px}
+.cardul-mare .intr{position:absolute;left:40px;top:98px;width:1352px;height:120px;font-size:46px;font-weight:800;line-height:1.2}
+.cardul-mare .variante{position:absolute;left:40px;top:232px;width:1352px;height:104px}
+.cardul-mare .zona{position:absolute;left:40px;top:352px;width:1352px;height:126px}
+
+/* variantele A/B/C */
+.variante{display:flex;gap:36px}
+.var{flex:1;display:flex;align-items:center;gap:22px;border-radius:24px;background:#2a3868;padding:0 24px;transition:opacity .3s,background-color .3s,transform .3s}
+.var .lit{flex:0 0 auto;width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:var(--cerneala)}
+.var .t{font-size:36px;font-weight:700;line-height:1.12;overflow:hidden}
+.dezvaluit .var{opacity:.32;transform:scale(.97)}
+.dezvaluit .var.corect{opacity:1;transform:none;background:var(--corect);color:var(--cerneala)}
+.dezvaluit .var.corect .lit{background:var(--cerneala)!important;color:var(--corect)}
+
+/* butonul de răspuns și zona explicației */
+.btn-raspuns{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:104px;min-width:520px;white-space:nowrap;padding:0 48px;border-radius:52px;font-size:40px;font-weight:900;background:var(--alb);color:var(--cerneala);box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.btn-raspuns:active{transform:translate(-50%,calc(-50% + 4px));box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.btn-raspuns svg{width:34px;height:34px;vertical-align:-5px;margin-right:12px}
+.expl{display:none;position:absolute;inset:0;font-size:32px;line-height:1.28}
+.expl .de-ce{color:var(--corect);font-weight:900}
+.expl .sursa{margin-top:.3em;font-size:.8em;color:var(--gri-inchis);line-height:1.2}
+.dezvaluit .btn-raspuns{display:none}
+.dezvaluit .expl{display:block;animation:apare .35s ease-out}
+@keyframes apare{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.cifra-mare{position:absolute;left:40px;top:40px;font-size:150px;line-height:1}
+.cifra-text{position:absolute;left:40px;top:230px;width:1352px;font-size:44px;line-height:1.3;font-weight:600}
+.exp-titlu{position:absolute;left:40px;top:100px;font-size:76px;letter-spacing:.04em;font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-weight:800}
+.exp-pasi{position:absolute;left:40px;top:200px;width:1352px;list-style:none;font-size:36px;line-height:1.3}
+.exp-pasi li{display:flex;gap:18px;align-items:center;margin-bottom:6px}
+.exp-pasi li i{font-style:normal;flex:0 0 auto;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;color:var(--cerneala)}
+
+/* ---------- conținut ---------- */
+.cont h2{left:100px;top:46px;width:1170px;height:146px;font-size:64px;line-height:1.16;display:flex;align-items:center}
+.cont .punct{left:100px;width:900px;display:flex;gap:28px;align-items:flex-start}
+.cont .punct .cerc{flex:0 0 auto;width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:var(--cerneala)}
+.cont .punct .t{font-size:38px;line-height:1.22;padding-top:6px;overflow:hidden}
+.cont .ilustr{position:absolute;left:1060px;top:205px;width:440px;height:560px;border-radius:34px;background:var(--cardalb);display:flex;align-items:center;justify-content:center}
+.cont .ilustr svg{width:380px;height:380px}
+.cont .ilustr .leg{position:absolute;bottom:18px;left:14px;right:14px;text-align:center;font-size:25px;line-height:1.15;color:var(--gri-alb)}
+
+/* ---------- experimentul copistului ---------- */
+.copist h2{left:100px;top:60px;font-size:84px}
+.copist .instr{left:100px;top:190px;width:1400px;font-size:46px;line-height:1.25;font-weight:600}
+.copist .zona-l{position:absolute;left:100px;top:300px;width:1400px;height:500px}
+.copist .btn-raspuns{top:40%}
+.copist .lista{display:none;grid-template-columns:repeat(5,1fr);gap:22px}
+.copist .lista div{height:104px;border-radius:22px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800}
+.copist .lista div.cap{color:var(--cerneala)}
+.copist .lista-expl{display:none;margin-top:34px;font-size:34px;line-height:1.3}
+.copist.dezvaluit .lista{display:grid;animation:apare .35s ease-out}
+.copist.dezvaluit .lista-expl{display:block}
+
+/* ---------- păcălelile minții ---------- */
+.dublat .triunghi{position:absolute;left:40px;top:28px;width:520px;height:440px}
+.dublat.dezvaluit .dublu{fill:#FF5C8A}
+.stroop{position:absolute;left:40px;top:104px;width:1352px;height:236px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:14px;align-items:center;justify-items:center;font-size:76px;font-weight:900;font-family:"Segoe UI Black","Segoe UI",Arial,sans-serif;letter-spacing:.02em}
+.iluzie h2{left:84px;top:52px;font-size:80px}
+.iluzie .ml{position:absolute;left:300px;top:160px;width:1000px;height:420px}
+.iluzie .ghidaj{opacity:0;transition:opacity .4s}
+.iluzie.dezvaluit .ghidaj{opacity:1}
+.iluzie .zona{position:absolute;left:84px;top:600px;width:1432px;height:200px}
+
+/* ---------- runda jocului ---------- */
+.runda .insigna{position:absolute;left:84px;top:52px}
+.runda .intr{position:absolute;left:84px;top:134px;width:1432px;height:186px;font-size:54px;font-weight:800;line-height:1.18;display:flex;align-items:center}
+.runda .variante{position:absolute;left:84px;top:340px;width:1432px;height:170px}
+.runda .var{flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:16px 26px}
+.runda .var .t{font-size:36px;max-height:88px}
+.runda .zona{position:absolute;left:84px;top:534px;width:1432px;height:266px}
+.bare{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}
+.bara{display:flex;align-items:center;gap:20px}
+.bara .et{flex:0 0 560px;text-align:right;font-size:28px;font-weight:700;color:var(--gri-inchis)}
+.bara .b{height:44px;border-radius:12px;display:flex;align-items:center;justify-content:flex-end;padding:0 16px;font-size:34px;font-weight:900;color:var(--cerneala);width:0;transition:width 1s ease-out}
+.aur-stea{width:34px;height:34px}
+
+/* ---------- scor ---------- */
+.scor h2{left:0;right:0;top:56px;text-align:center;font-size:84px}
+.scor .panouri{position:absolute;left:50%;top:180px;transform:translateX(-50%);gap:200px}
+.scor .panou{width:520px;padding:26px 30px 24px}
+.scor .panou .n{font-size:48px}
+.scor .panou .v{font-size:230px}
+.scor .panou .butoane{display:flex;gap:16px}
+.scor .panou .plus{flex:1}
+.scor .panou .minus{margin:0;width:120px;height:96px}
+.scor .vs{position:absolute;left:740px;top:380px;width:120px;height:120px;border-radius:50%;background:var(--aur);color:var(--cerneala);display:flex;align-items:center;justify-content:center;font-size:44px}
+.scor .mesaj{left:0;right:0;top:730px;text-align:center;font-size:50px;font-weight:700;font-style:italic}
+
+/* ---------- reflecție și final ---------- */
+.refl svg{position:absolute;left:90px;top:150px;width:470px;height:560px}
+.refl .kicker{left:640px;top:170px;color:var(--bec)}
+.refl h2{left:636px;top:230px;width:880px;height:112px;font-size:100px;line-height:1.05;white-space:nowrap}
+.refl h2 small{display:block}
+.refl .q{left:640px;top:370px;width:870px;height:400px;font-size:52px;line-height:1.25;font-weight:600}
+.fin h2{left:80px;right:80px;top:80px;height:112px;text-align:center;font-size:86px;white-space:nowrap}
+.fin .r{left:0;right:0;text-align:center;font-size:60px;font-weight:700}
+.fin .icoane{position:absolute;left:0;right:0;top:405px;display:flex;justify-content:center;gap:44px}
+.fin .icoane div{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.fin .icoane svg{width:76px;height:76px}
+.fin .multumesc{left:0;right:0;top:545px;text-align:center;font-size:72px;color:var(--bec)}
+.btn-joc{position:absolute;right:84px;top:670px;height:100px;padding:0 40px;border-radius:50px;background:var(--corect);color:var(--cerneala);font-size:34px;font-weight:900;display:flex;align-items:center;gap:16px;text-decoration:none;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.btn-joc svg{width:44px;height:44px}
+.btn-joc.fisa{right:auto;left:84px;background:#fff}
+
+/* ---------- glosar, surse ---------- */
+.glos h2,.surse h2{left:100px;top:52px;width:1170px;font-size:60px}
+.glos .grila{position:absolute;left:100px;top:180px;width:1400px;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;row-gap:22px}
+.glos .g{height:180px;border-left:8px solid;padding-left:20px;font-size:29px;line-height:1.22;overflow:hidden}
+.glos .g b{display:block;font-size:34px;font-weight:900}
+.surse ol{position:absolute;left:100px;top:180px;width:1400px;list-style:none;counter-reset:s}
+.surse li{counter-increment:s;display:flex;gap:22px;font-size:29px;line-height:1.28;margin-bottom:22px}
+.surse li::before{content:counter(s);flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--cardalb);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px}
+
+/* ---------- interfața (în afara scenei, pe ecran) ---------- */
+#ui{position:fixed;left:0;right:0;bottom:0;height:88px;pointer-events:none;z-index:20}
+#ui>*{pointer-events:auto}
+.nav{position:absolute;bottom:10px;width:72px;height:72px;border-radius:50%;background:rgba(30,42,82,.82);color:#fff;display:flex;align-items:center;justify-content:center;opacity:.75;transition:opacity .2s}
+.nav:hover,.nav:focus-visible{opacity:1}
+.nav svg{width:36px;height:36px}
+#inapoi{left:12px} #inainte{right:12px}
+#centru{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:10px}
+.mic-ui{height:60px;min-width:60px;border-radius:30px;background:rgba(30,42,82,.82);color:#dfe5f7;font-size:18px;font-weight:700;padding:0 16px;opacity:.7}
+.mic-ui:hover{opacity:1}
+#contor{font-size:18px;color:#9aa6c8;min-width:64px;text-align:center;opacity:.8;font-variant-numeric:tabular-nums}
+#scorbar{display:flex;align-items:center;gap:6px;background:rgba(15,22,48,.92);border-radius:30px;padding:4px;border:2px solid #2b3a6e}
+#scorbar.ascuns{display:none}
+.sb{height:60px;border-radius:30px;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:20px;font-weight:900;color:var(--cerneala)}
+.sb .val{font-size:30px;min-width:28px;text-align:center}
+.sb.s{background:var(--stanga)} .sb.d{background:var(--dreapta)}
+.sbm{width:60px;height:60px;border-radius:30px;background:#22305c;color:#c8d0ea;font-size:24px;font-weight:900}
+.salt{animation:salt .45s ease-out}
+@keyframes salt{40%{transform:scale(1.25)}}
+
+/* notele vorbitorului */
+#note{position:fixed;left:3vw;right:3vw;bottom:96px;max-height:58vh;z-index:30;background:#090d20;border:2px solid #3a4a85;border-radius:22px;display:none;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#note.vizibil{display:flex}
+#note header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid #2b3a6e;font-size:18px;color:#9aa6c8;font-weight:700}
+#note header .x{margin-left:auto}
+#note .text{padding:16px 22px 22px;overflow:auto;font-size:clamp(20px,2.1vw,30px);line-height:1.45;color:#eef1f8;user-select:text;-webkit-user-select:text}
+#note .text i{color:#9fb0e0;font-style:italic;font-size:.82em}
+#note .text b{color:#ffd76a}
+
+/* meniul */
+#meniu{position:fixed;inset:0;z-index:40;background:rgba(5,8,22,.94);display:none;overflow:auto;padding:3vh 3vw 110px}
+#meniu.vizibil{display:block}
+#meniu .sus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+#meniu .sus h3{font-size:28px;margin-right:auto}
+.btn-m{height:64px;padding:0 24px;border-radius:32px;background:#1E2A52;color:#fff;font-size:20px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.btn-m.joc{background:var(--corect);color:var(--cerneala)}
+.btn-m.joc.fisa{background:#fff}
+#meniu .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+#meniu .lista button{text-align:left;min-height:64px;border-radius:16px;background:#141c3d;color:#e7ebf8;font-size:19px;font-weight:600;padding:10px 16px;display:flex;gap:12px;align-items:center;border-left:8px solid #3a4a85}
+#meniu .lista button.cur{outline:3px solid #fff}
+#meniu .lista button small{color:#8e9bc4;font-weight:800;min-width:28px}
+#meniu .sectiune{grid-column:1/-1;margin-top:10px;font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8e9bc4}
+#meniu .taste{margin-top:24px;font-size:18px;color:#b8c2e0;line-height:1.7}
+#meniu .taste kbd{background:#26315f;border-radius:6px;padding:1px 8px;font-family:inherit;font-weight:800;color:#fff}
+</style>
+</head>
+<body>
+<div id="scena" aria-live="polite"></div>
+
+<div id="ui">
+  <button class="nav" id="inapoi" aria-label="Slide-ul anterior"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div id="centru">
+    <div id="scorbar">
+      <button class="sbm" data-scor="s-" aria-label="Scade un punct stânga">−</button>
+      <button class="sb s" data-scor="s+" aria-label="Un punct pentru stânga">STÂNGA <span class="val" data-val="s">0</span></button>
+      <button class="sb d" data-scor="d+" aria-label="Un punct pentru dreapta"><span class="val" data-val="d">0</span> DREAPTA</button>
+      <button class="sbm" data-scor="d-" aria-label="Scade un punct dreapta">−</button>
+    </div>
+    <span id="contor">1 / 1</span>
+    <button class="mic-ui" id="btnMeniu" aria-label="Meniul">☰ Meniu</button>
+    <button class="mic-ui" id="btnNote" aria-label="Notele vorbitorului (N)">N</button>
+  </div>
+  <button class="nav" id="inainte" aria-label="Slide-ul următor"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<div id="note" role="dialog" aria-label="Notele vorbitorului">
+  <header><span id="noteTitlu">Note</span><button class="mic-ui x" id="noteX">Închide (N)</button></header>
+  <div class="text" id="noteText"></div>
+</div>
+
+<div id="meniu" role="dialog" aria-label="Meniul">
+  <div class="sus">
+    <h3>Update la creier</h3>
+    <a class="btn-m joc" href="joc/index.html">▶ Joacă Duelul minților</a>
+    <a class="btn-m joc fisa" href="fisa/index.html">Fișa clasei</a>
+    <button class="btn-m" id="mEcran">Ecran complet (F)</button>
+    <button class="btn-m" id="mNote">Note (N)</button>
+    <button class="btn-m" id="mScor">Scorul: ascunde / arată (S)</button>
+    <button class="btn-m" id="mZero">Scorul la zero</button>
+    <button class="btn-m" id="mX">Închide (Esc)</button>
+  </div>
+  <div class="lista" id="mLista"></div>
+  <div class="taste">
+    <kbd>→</kbd> <kbd>Spațiu</kbd> <kbd>PageDown</kbd> înainte (pe o întrebare, întâi arată răspunsul) · <kbd>←</kbd> <kbd>PageUp</kbd> înapoi ·
+    atingere pe jumătatea dreaptă / stângă a slide-ului sau glisare · <kbd>R</kbd> arată sau ascunde răspunsul ·
+    <kbd>1</kbd> / <kbd>2</kbd> +1 stânga / dreapta (<kbd>Shift</kbd> scade) · <kbd>S</kbd> scorul · <kbd>N</kbd> notele · <kbd>F</kbd> ecran complet · <kbd>M</kbd> meniul · <kbd>Home</kbd> / <kbd>End</kbd> începutul / sfârșitul
+  </div>
+</div>
+
+<script>
+const DATE = {"slides":[{"tip":"coperta","sectiune":"Început","titlu":"Update la creier","subtitlu":"4 invenții care ne-au schimbat mintea","rand3":"Ce ne-au dat și ce ne-au luat","kicker":"Psihologie · clasa a X-a","extra":3,"note":"[Slide-ul stă pe tablă cât se așază clasa.] Bună ziua! Prezentarea mea se numește „Update la creier: 4 invenții care ne-au schimbat mintea”.","nrCuvinte":15,"durata":9,"ceas":9},{"tip":"maini","titlu":"Ridicați mâna: deprinderile!","intrebare":"Cine a folosit azi, înainte de ora 8, măcar una dintre ele?","extra":5,"randuri":[{"inv":"tipar","text":"o carte sau o foaie tipărită"},{"inv":"bec","text":"o lumină aprinsă"},{"inv":"telefon","text":"un telefon"}],"note":"Ridicați mâna: cine a folosit azi, înainte de ora 8, o carte, o lumină sau un telefon? [pauză; se ridică aproape toate mâinile] Exact. Le folosim zilnic, din **deprindere**, fără să ne gândim. Azi vă arăt **ce au schimbat în capul nostru.**","nrCuvinte":36,"durata":21,"ceas":30},{"tip":"fir","titlu":"Patru invenții, patru procese psihice","concept":"procesele psihice: memoria, motivația și voința, imaginația și emoțiile, atenția","extra":3,"coloane":[{"inv":"tipar","an":"~1450","nume":"Tiparul","dat":"cărți pentru toți","luat":"nu mai ținem totul minte","proces":"memoria"},{"inv":"bec","an":"1879","nume":"Becul","dat":"serile","luat":"din somn","proces":"motivația și voința"},{"inv":"avion","an":"1903","nume":"Avionul","dat":"o lume mică","luat":"liniștea: frica","proces":"imaginația și emoțiile"},{"inv":"telefon","an":"2007","nume":"Smartphone-ul","dat":"totul în buzunar","luat":"atenția","proces":"atenția"}],"note":"Fiecare invenție are în spate un proces psihic din manual: **memoria**, **motivația și voința**, **imaginația și emoțiile**, **atenția**. Și fiecare ne-a dat ceva, dar ne-a și luat. [arăți linia timpului, de la stânga la dreapta]","nrCuvinte":27,"durata":14,"ceas":44},{"tip":"reguli","titlu":"Jocul: cooperare și competiție","extra":5,"randuri":["Fiecare echipă își alege un **căpitan**","La fiecare invenție: **o întrebare**, trei variante","**10 secunde** de șoaptă, apoi „trei, doi, unu, acum!”","Căpitanii arată cu degetele: **1 = A · 2 = B · 3 = C**","Răspuns corect: **1 punct** · întrebarea de aur: **2 puncte**"],"note":"Și ca să nu vă uitați la telefon în timp ce vă vorbesc despre telefon, jucăm: **stânga contra dreapta.** Alegeți câte un căpitan. La fiecare invenție, o întrebare: 10 secunde de șoaptă, apoi căpitanii arată cu degetele: unu, doi sau trei. Corect, un punct; întrebarea de aur, două. [punctele le dai apăsând pe numele echipei, jos pe ecran]","nrCuvinte":48,"durata":24,"ceas":68},{"tip":"deschidere","sectiune":"1. Tiparul","inv":"tipar","an":"în jurul anului 1450","autor":"Johannes Gutenberg","concept":"memoria","extra":8,"carlig":{"fel":"dublat","eticheta":"Citiți cu voce tare, cât mai repede!","randuri":["PARIS","ÎN","ÎN PRIMĂVARĂ"],"buton":"Ce scrie, de fapt?","explicatie":"„ÎN” apare **de două ori**. Nu citim literă cu literă: **percepția** completează după ce știm deja din **memorie**, iar **atenția** sare peste ce „nu are ce căuta” acolo."},"note":"Prima invenție ne-a învățat să citim: tiparul, în jurul anului 1450. Întâi, un test: citiți cu voce tare, toți, cât mai repede! [pauză, clasa citește] „Paris în primăvară”, nu? [apeși „Ce scrie, de fapt?”] Uitați-vă din nou: „în” apare de două ori! Nu citim literă cu literă: **percepția** completează după ce știm deja din **memorie**. Creierul vostru tocmai v-a păcălit.","nrCuvinte":52,"durata":31,"ceas":99},{"tip":"continut","inv":"tipar","titlu":"Gutenberg: o memorie în afara capului","desen":"presa","extra":0,"puncte":["Un copist: o Biblie în 15 luni. Gutenberg: cam 180, gata în 1454–1455","Presa cu șurub + litere de metal care se mută: **imaginația**, prin **analogie**","Aurar, cu **aptitudini** tehnice: aptitudinea + munca = invenția","Cartea = **memorie de lungă durată** a omenirii, pe raft; memorarea rămâne a noastră"],"note":"Un copist scria o Biblie de mână în 15 luni. Gutenberg a făcut cam 180, gata în 1454–1455: primul copy-paste din istorie. A luat o presă cu șurub, ca la struguri, și litere de metal mobile: **imaginația**, prin **analogie**, adică muți o idee dintr-un domeniu în altul. Era aurar, cu **aptitudini** tehnice. Cartea a devenit **memoria de lungă durată** a omenirii, pe raft. Dar întipărirea, păstrarea și reactualizarea rămân în capul nostru. Un studiu din 2011 a sugerat că ținem minte mai slab ce știm că e salvat, dar ținem minte unde s-o găsim. Țineți minte studiul ăsta: ne întoarcem la el la telefon.","nrCuvinte":104,"durata":42,"ceas":141},{"tip":"experiment","inv":"tipar","titlu":"Copist în 1450: memoria","extra":22,"instructiune":"Ascultați zece cuvinte, o singură dată. Nu scrieți nimic.","buton":"Arată lista (ați primit cartea)","cuvinte":["pergament","cerneală","presă","oglindă","gulden","pelerin","literă","vin","metal","Biblie"],"explicatie":"**Memoria de scurtă durată** ține puțin: cam **7 ± 2** elemente (Miller, 1956; azi se crede chiar 4 ± 1), câteva secunde. Primele și ultimele cuvinte rămân mai ușor (**efectul de poziție serială**).","note":"Sunteți în 1450, fără nicio carte. Ascultați zece cuvinte: pergament, cerneală, presă, oglindă, gulden, pelerin, literă, vin, metal, Biblie. [rar, cam un cuvânt pe secundă] Cine le ține minte pe toate? Măcar șapte? Primul? Ultimul? [apeși „Arată lista”] Acum ați primit cartea: toate zece, fără efort. **Memoria de scurtă durată** ține doar cam șapte elemente, plus sau minus două; cercetările noi spun chiar patru. Și ați păstrat mai ușor începutul și sfârșitul. Refrenul unui hit îl știți, și lecția nu: pe el l-ați **repetat** de zeci de ori, cu **emoție**.","nrCuvinte":81,"durata":54,"ceas":195},{"tip":"runda","inv":"tipar","runda":1,"puncte":1,"extra":15,"intrebare":"Ce proces psihic a primit „ajutor din afară” odată cu cartea tipărită?","variante":["Voința","Temperamentul","Memoria"],"corect":2,"explicatie":"**Memoria**: cartea păstrează ce nu încape în cap, o **memorie externă**. Mintea rămâne liberă pentru **gândire**: compari cărți și cauți dovada.","note":"Runda întâi. Ce proces psihic a primit „ajutor din afară” odată cu cartea tipărită? A: voința. B: temperamentul. C: memoria. Zece secunde… trei, doi, unu, acum! [apeși „Arată răspunsul”, apoi dai punctul] C, **memoria**. Ce nu mai trebuia ținut minte stătea pe raft, iar capul rămânea liber pentru **gândire**.","nrCuvinte":43,"durata":32,"ceas":227},{"tip":"deschidere","sectiune":"2. Becul","inv":"bec","an":"1879","autor":"Thomas Edison și echipa lui","concept":"motivația și voința","extra":8,"carlig":{"fel":"intrebare","eticheta":"Cu mâna ridicată · fără puncte","intrebare":"Care a fost primul oraș din România cu străzile luminate de becuri electrice?","variante":["București","Iași","Timișoara"],"corect":2,"explicatie":"**Timișoara**, noiembrie 1884: primul oraș din România și unul dintre primele din Europa cu străzile luminate de becuri electrice. Surpriza stârnește **curiozitatea**, o formă a **motivației**.","sursa":"Surse: Transelectrica; Digi24; Wikipedia (Street light)"},"note":"După Gutenberg, oamenii aveau cărți. Problema? Seara se făcea întuneric. [întrebarea e cu mâna ridicată, fără puncte] Care a fost primul oraș din România cu străzile luminate de becuri electrice? București? Iași? Timișoara? Ridicați mâna! [apeși „Arată răspunsul”] Timișoara, în noiembrie 1884: primul oraș din România și unul dintre primele din Europa cu străzile luminate de becuri electrice. „Primul din Europa”, cum scrie pe multe site-uri? Nu: Parisul și Londra aveau deja lumină electrică pe străzi. Surpriza stârnește **curiozitatea**, o formă a **motivației**. Iar **gândirea critică** caută dovada, nu ce se repetă.","nrCuvinte":82,"durata":41,"ceas":268},{"tip":"continut","inv":"bec","titlu":"Edison: voință și motivație","desen":"bec","extra":0,"puncte":["Material după material, până la un fir care a ținut 13 ore și jumătate: **perseverența**, calitate a **voinței**","Scop → **lupta motivelor** → hotărâre → executare: **etapele actului voluntar**","Curentul continuu, apărat deși pierdea: **încăpățânarea**, defect al voinței","„Mai citesc mâine”: **procrastinarea**, plăcerea de acum câștigă în fața scopului"],"note":"În 1879, echipa lui Edison a încercat material după material, până când un fir a ținut aprins 13 ore și jumătate: **perseverența**, o calitate a **voinței**. Îl împingeau curiozitatea, **motivația intrinsecă**, ca pe voi un nivel de joc la 2 noaptea, și investitorii, **motivația extrinsecă**. Orice act de voință trece prin aceleași **etape**: scopul, **lupta motivelor**, hotărârea, executarea. Dar același Edison a apărat curentul continuu și după ce dovezile arătau că pierde: **încăpățânarea**, defectul voinței. Diferența nu e cât insiști, ci dacă te uiți la dovezi. Iar „mai citesc mâine” e **procrastinarea**.","nrCuvinte":92,"durata":37,"ceas":305},{"tip":"runda","inv":"bec","runda":2,"puncte":1,"extra":15,"intrebare":"Oameni duși o săptămână la cort, fără becuri și fără telefon. Ce s-a întâmplat cu ceasul lor intern?","variante":["Nimic","S-a mutat cam 2 ore mai devreme","Au dormit 14 ore pe noapte"],"corect":1,"explicatie":"Fără lumină artificială, **melatonina**, hormonul care ne pregătește de somn, a pornit cam cu 2 ore mai devreme. Lumina puternică seara o **frânează și o amână**; telefonul ne ține și mintea trează.","sursa":"Surse: Wright și colegii, Current Biology, 2013; Chang și colegii, PNAS, 2015; Bauducco și colegii, 2024","note":"Runda a doua. Oameni duși o săptămână la cort, fără becuri și fără telefon. Ce s-a întâmplat cu ceasul lor intern? A: nimic. B: s-a mutat cam două ore mai devreme. C: au dormit 14 ore pe noapte. Trei, doi, unu, acum! [apeși „Arată răspunsul”, apoi dai punctul] B! Lumina puternică seara frânează și amână **melatonina**, hormonul care ne pregătește de somn. Becul ne-a dat serile, dar ne-a luat din somn. Iar telefonul e becul lui Edison ținut la o palmă de ochi. N-o să vă cer să-l lăsați deoparte. Nici eu nu fac asta.","nrCuvinte":89,"durata":51,"ceas":356},{"tip":"deschidere","sectiune":"3. Avionul","inv":"avion","an":"1903","autor":"Wilbur și Orville Wright","concept":"imaginația și emoțiile","extra":2,"carlig":{"fel":"cifra","cifra":"12 secunde","text":"17 decembrie 1903: primul zbor cu motor. Cu 69 de zile înainte, The New York Times scria că omul va zbura peste „un milion, poate zece milioane de ani”. Ziarului i-a lipsit **imaginația**."},"note":"Edison ne-a dat mai mult timp, dar lumea tot era mare. **Douăsprezece secunde.** Atât a durat primul zbor cu motor din istorie, pe 17 decembrie 1903. Iar The New York Times scria, cu doar 69 de zile înainte, că omul va zbura peste un milion, poate zece milioane de ani. Ziarului i-a lipsit **imaginația**. [dacă prezentarea e în săptămâna lui 17 decembrie: „Săptămâna asta se împlinesc 123 de ani.”]","nrCuvinte":54,"durata":24,"ceas":380},{"tip":"continut","inv":"avion","titlu":"Frații Wright: imaginație și temperament","desen":"aripa","extra":0,"puncte":["O cutie de carton răsucită → o aripă: **imaginația**, prin **analogie**","Nimeni nu-i plătea să zboare: **motivație intrinsecă**","Wilbur, „calm și sigur pe el”; Orville, „mai impulsiv”: **temperamente** diferite, care se completau","Se certau pe idei, nu pe persoane: **conflict constructiv**"],"note":"Cine i-a contrazis? Doi frați fără diplomă de liceu, care reparau biciclete. Wilbur a răsucit în mâini o cutie de carton și a văzut în ea o aripă: **imaginația**, prin **analogie**. Nimeni nu-i plătea: **motivația intrinsecă**. Smithsonianul îl descrie pe Wilbur „calm și sigur pe el”, pe Orville „mai impulsiv”: **temperamente** diferite, niciunul bun sau rău. Se certau tare, dar pe idei, nu pe persoane: **conflictul constructiv**.","nrCuvinte":67,"durata":27,"ceas":407},{"tip":"runda","inv":"avion","runda":3,"puncte":1,"extra":15,"intrebare":"În 2024, unde au murit mai mulți oameni?","variante":["Pe șoselele din România","În toate avioanele de linie din lume, la un loc","Cam la fel"],"corect":0,"bare":[{"eticheta":"Pe șoselele României","valoare":1478},{"eticheta":"La bord, în toată aviația comercială a lumii","valoare":244}],"explicatie":"Cine a ales B sau C a folosit probabil **euristica disponibilității**, un bias al **gândirii**: prăbușirile stau zile întregi la știri, așa că ni se par frecvente. Pe șoselele unei singure țări, de circa 6 ori mai mulți.","sursa":"Surse: Comisia Europeană (statistica rutieră 2024); IATA, raportul de siguranță 2024 (zonele de război nu intră)","note":"Runda a treia. În 2024, unde au murit mai mulți oameni? A: pe șoselele din România. B: în toate avioanele de linie din lume, puse la un loc. C: cam la fel. Zece secunde… trei, doi, unu, acum! [apeși „Arată răspunsul”, apoi dai punctul; cifrele se spun serios] A. Pe șoselele din România: 1.478 de morți. La bordul tuturor zborurilor comerciale din lume: 244.","nrCuvinte":54,"durata":37,"ceas":444},{"tip":"continut","inv":"avion","titlu":"Frica de avion: emoție, afect sau fobie?","desen":"creier-stiri","extra":0,"puncte":["Frica dinaintea zborului: **emoție** (scurtă, de intensitate moderată)","Panica bruscă la turbulență: **afect** (scurt, foarte intens, greu de controlat)","Frica de durată, care te face să eviți orice zbor: **fobie**","De ce? Știrile (**euristica disponibilității**), mulți oameni deodată, controlul e la pilot"],"note":"Totuși, multora le e frică de avion. Frica de dinaintea zborului e o **emoție**: scurtă, de intensitate moderată. Panica bruscă la o turbulență e un **afect**: scurt, foarte intens, greu de controlat. Iar frica de durată, care te face să eviți orice zbor, e o **fobie**. De ce ne temem? Una dintre explicații e **euristica disponibilității**: accidentele stau mult la știri. Mai contează că un accident ia mulți oameni deodată și că în avion nu ai tu controlul.","nrCuvinte":78,"durata":31,"ceas":475},{"tip":"deschidere","sectiune":"4. Smartphone-ul","inv":"telefon","an":"2007","autor":"iPhone-ul, prezentat de Steve Jobs","concept":"atenția","extra":40,"carlig":{"fel":"experiment","eticheta":"Foaie și pix · arbitrul numără secundele","titlu":"TELEFON / 1234567","pasi":["Pe un rând **TELEFON**, dedesubt **1234567**. Notați secunda!","Alternat: **T1 E2 L3 E4 F5 O6 N7**. Notați secunda!"],"buton":"Ce s-a întâmplat?","explicatie":"A doua oară: mai încet și cu greșeli. Atenția a sărit de la o sarcină la alta (**mobilitatea atenției**), iar fiecare salt costă timp. **Distributivitatea atenției** merge doar dacă una dintre activități e automată."},"note":"În 2007, lumea a încăput în buzunar. Întâi un experiment: foaie și pix. [arbitrul numără secundele cu voce tare] Pe un rând scrieți TELEFON, dedesubt cifrele de la 1 la 7. Start! [pauză] Notați secunda. Acum alternat: T1, E2, L3, până la N7. Start! [pauză] Cine a fost mai rapid a doua oară? [apeși „Ce s-a întâmplat?”] Aceleași litere, aceleași cifre, dar atenția a sărit de la una la alta: **mobilitatea atenției**, și fiecare salt costă timp și greșeli. Un exemplu simplu, dar telefonul ne cere asta de zeci de ori pe zi.","nrCuvinte":81,"durata":76,"ceas":551},{"tip":"runda","inv":"telefon","runda":4,"puncte":1,"extra":15,"intrebare":"Telefonul vibrează pe bancă și te uiți la el fără să vrei. Ce fel de atenție e asta?","variante":["Atenția voluntară","Atenția involuntară","Atenția postvoluntară"],"corect":1,"explicatie":"**Atenția involuntară** pornește singură, fără efort, la un stimul nou sau puternic. Repetat (jumătate dintre tineri ridică telefonul de **51** de ori pe zi sau mai des, mulți de peste 100), gestul devine **deprindere**.","sursa":"Sursa: Common Sense Media, 2023: 203 tineri de 11–17 ani din SUA, urmăriți o săptămână (doar Android)","note":"Runda a patra. Telefonul vibrează pe bancă și te uiți la el fără să vrei. Ce fel de atenție e? A: voluntară. B: involuntară. C: postvoluntară. Zece secunde… trei, doi, unu, acum! [apeși „Arată răspunsul”, apoi dai punctul] B, **atenția involuntară**: pornește singură când apare ceva nou. Repetat de zeci de ori pe zi, gestul devine **deprindere**.","nrCuvinte":51,"durata":35,"ceas":586},{"tip":"continut","inv":"telefon","titlu":"Atenția nevăzută: cine pe cine folosește?","desen":"gorila","legenda":"Gorila invizibilă, desen propriu după Simons și Chabris (1999)","extra":0,"puncte":["Numărau pasele și jumătate n-au văzut gorila: **orbirea neatenției**","**Vibrația fantomă**: 89% dintre studenți au simțit-o (2012); **percepția** pornește din așteptare","Studiul din 2011? O parte n-a mai ieșit la repetare: **gândire critică**, un studiu nu e o lege","Pozele perfecte ale altora ne pot scădea **imaginea de sine**; dar 74% se simt mai aproape de prieteni"],"note":"Atenția are și o parte nevăzută. Oamenii numărau pase într-un filmuleț, iar prin mijloc trecea o gorilă. Jumătate n-au văzut-o: **orbirea neatenției**. Telefonul vibrează, și nimic? **Vibrația fantomă**: **percepția** o „inventează” din așteptare. Și studiul din 2011? O parte din el nu le-a mai ieșit altor cercetători: ideea e interesantă, dar încă discutată. **Gândire critică**. Pozele perfecte ale altora ne pot scădea **imaginea de sine**, dar același telefon te ține aproape de bunica. Întrebarea e: **cine pe cine folosește?**","nrCuvinte":79,"durata":32,"ceas":618},{"tip":"runda","sectiune":"Final","inv":null,"aur":true,"runda":"aur","puncte":2,"extra":15,"intrebare":"Ce proces psihic au folosit toți inventatorii, de la Gutenberg la iPhone, ca să „vadă” un lucru care încă nu exista?","variante":["Percepția","Senzația","Imaginația"],"corect":2,"explicatie":"**Imaginația**: mintea combină ce știe și creează imagini și proiecte noi, ale unor lucruri care încă nu există (un procedeu: analogia). Capcana: percepția are nevoie de un obiect care există deja.","note":"Cinci sute de ani în zece minute. **Întrebarea de aur**, de două puncte. Ce proces psihic au folosit toți inventatorii, de la Gutenberg la iPhone, ca să „vadă” un lucru care încă nu exista? A: percepția. B: senzația. C: imaginația. Zece secunde… trei, doi, unu, acum! [apeși „Arată răspunsul”] **Imaginația!** [dai 2 puncte; dacă scorul e egal, deschizi din meniu slide-ul „Departajare”]","nrCuvinte":47,"durata":34,"ceas":652},{"tip":"experiment","inv":"tipar","titlu":"Curba uitării: ce-a rămas?","extra":12,"instructiune":"Cine mai știe cel puțin cinci dintre cele zece cuvinte?","buton":"Arată lista","cuvinte":["pergament","cerneală","presă","oglindă","gulden","pelerin","literă","vin","metal","Biblie"],"explicatie":"**Curba uitării** (Ebbinghaus, 1885; refăcută în 2015): uităm cel mai repede imediat după ce am învățat, apoi tot mai încet. Repetarea o oprește.","note":"O surpriză: vă mai amintiți cele zece cuvinte de la Gutenberg? Ridicați mâna cine mai știe cel puțin cinci. [pauză] Puțini, nu? Le-ați auzit acum zece minute. [apeși „Arată lista”] Asta e **curba uitării**, descoperită de Ebbinghaus: uităm cel mai repede imediat după ce am învățat. De-asta a contat tiparul.","nrCuvinte":46,"durata":32,"ceas":684},{"tip":"scor","titlu":"Scorul final: v-ați văzut mintea lucrând","mesaj":"V-ați văzut propria minte funcționând.","extra":6,"note":"Scorul final… [pauză de 2 secunde] … [anunți câștigătorii] Aplauze pentru amândouă echipele! [dacă e egal după departajare: câștigă amândouă] La cuvinte: **memoria**. La „în în”: **percepția**. La TELEFON: **atenția**. N-ați învățat doar despre minte. **V-ați văzut propria minte funcționând.** [pauză lungă, 3 secunde]","nrCuvinte":27,"durata":21,"ceas":705},{"tip":"reflectie","titlu":"Invenția nr. 5?","kicker":"Gândirea critică · întrebarea de reflecție","extra":15,"intrebare":"Știu, vă gândiți la AI. Tiparul ne-a luat din memorie, becul din somn, telefonul din atenție. **Ce ne ia AI-ul? Și ce ne dă?**","note":"Care e invenția numărul cinci? Știu, vă gândiți toți la AI, la ChatGPT. [zâmbet] **Ce ne ia? Și ce ne dă?** [ridici tu primul mâna; aștepți 2–3 răspunsuri și mulțumești fiecăruia] Și Socrate se temea că scrisul ne face să uităm. Dacă AI-ul gândește în locul nostru, pierdem **gândirea critică**; dacă ne ajută să învățăm, câștigăm. Depinde de **motivația** noastră.","nrCuvinte":49,"durata":35,"ceas":740},{"tip":"final","titlu":"Cine conduce: voința noastră sau invenția?","extra":6,"randuri":["Folosiți invențiile.","Nu le lăsați să vă folosească pe voi."],"multumire":"Mulțumesc!","note":"Deci întrebarea nu e ce invenție urmează, ci **cine conduce: noi sau ea.** **Folosiți invențiile. Nu le lăsați pe ele să vă folosească pe voi.** [pauză] Vă mulțumesc pentru atenție: după tot ce am spus, știți că e cel mai scump lucru pe care mi l-ați putut da! [jocul „Duelul minților” și fișa clasei pornesc din butoanele de pe slide, dacă doamna profesoară vrea]","nrCuvinte":47,"durata":27,"ceas":767},{"tip":"runda","sectiune":"Rezervă","inv":"avion","rezerva":true,"runda":"departajare","puncte":1,"extra":15,"intrebare":"Frații Wright se certau tare, dar pe idei, nu pe persoane, și ieșeau soluții mai bune. Cum se numește asta?","variante":["Conflict constructiv","Phubbing","Fobie"],"corect":0,"explicatie":"**Conflictul constructiv**: neînțelegerea despre idei, nu despre oameni, care poate duce la o soluție mai bună. Ține de **relațiile interpersonale**.","note":"[Doar la egalitate, după întrebarea de aur.] Întrebarea de departajare: frații Wright se certau tare, dar pe idei, nu pe persoane. Cum se numește asta? A: conflict constructiv. B: phubbing. C: fobie. Trei, doi, unu, acum! Răspunsul corect e A, **conflictul constructiv**. [dacă e tot egal, câștigă amândouă echipele]","nrCuvinte":35,"durata":29},{"tip":"glosar","titlu":"Glosar: cuvintele zilei (1/2)","de":0,"pana":6,"extra":0,"note":"[Slide de rezervă: se arată doar dacă cere doamna profesoară sau la întrebări.]","nrCuvinte":0,"durata":0},{"tip":"glosar","titlu":"Glosar: cuvintele zilei (2/2)","de":6,"pana":12,"extra":0,"note":"[Slide de rezervă: a doua parte a glosarului.]","nrCuvinte":0,"durata":0},{"tip":"surse","titlu":"Surse (lista completă: surse.md)","extra":0,"note":"[Slide de rezervă: sursele principale. Lista completă, cu linkuri, e în surse.md.]","nrCuvinte":0,"durata":0}],"glosar":[["Percepția","creierul pune la un loc ce prind simțurile și recunoaște obiectul întreg, cât timp acesta acționează asupra simțurilor"],["Memoria","întipărim, păstrăm și reactualizăm informații; cea de scurtă durată ține câteva lucruri câteva secunde, cea de lungă durată, ani"],["Gândirea","comparăm, legăm și tragem concluzii, ca să înțelegem și să rezolvăm probleme"],["Imaginația","mintea combină ce știe și creează imagini și proiecte noi, ale unor lucruri care încă nu există (un procedeu: analogia)"],["Limbajul","folosim limba ca să comunicăm și ca să gândim"],["Motivația","motivele care pornesc și susțin ce facem: din plăcerea lucrului în sine (intrinsecă) sau pentru o răsplată (extrinsecă)"],["Voința","ne propunem conștient un scop și învingem obstacolele până îl atingem; perseverența e o calitate a ei, încăpățânarea un defect"],["Emoția","trăire afectivă scurtă, de intensitate moderată, la o situație anume (frica dinaintea zborului); scurtă și foarte intensă, e afect (panica)"],["Atenția","orientarea și concentrarea minții pe un lucru: involuntară (fără efort), voluntară (cu efort) sau postvoluntară"],["Creativitatea","capacitatea de a produce ceva nou, original și valoros; se sprijină pe imaginația creatoare"],["Personalitatea","felul de a fi al unui om, relativ stabil: temperamentul (ritmul și energia, nici bun, nici rău), aptitudinile, caracterul"],["Relațiile interpersonale","legăturile psihologice directe și conștiente dintre oameni: cooperare, competiție, conflict"]],"surseSlide":["Programa: Psihologie, clasa a X-a (OMEC 4598/2004); manualele aprobate (Aramis, Polirom, Humanitas)","Tiparul: Library of Congress (Biblia cea Mare din Mainz); Wikipedia: Gutenberg Bible; Miller (1956), Cowan (2001)","Becul: Transelectrica, Digi24 (Timișoara, 1884); Rutgers, Edison Papers; Wright (2013), Chang (2015), Bauducco (2024)","Avionul: NPS și NASA (17.12.1903); Smithsonian (frații Wright); Comisia Europeană și IATA (2024); Tversky și Kahneman (1973); Slovic (1987)","Smartphone-ul: Simons și Chabris (1999); Drouin și colegii (2012); Common Sense Media (2023); Pew Research (2025)","Final și jocul: Ebbinghaus (1885), Murre și Dros (2015); Platon, Phaidros; Stroop (1935), Müller-Lyer (1889)","Imagini: toate desenele sunt ilustrații vectoriale proprii."]};
+</script>
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const scena = $("scena");
+const INV = {
+  tipar:{nr:1,nume:"Tiparul",c:"var(--tipar)",a:"var(--tipar-a)",hex:"#FF8A4C"},
+  bec:{nr:2,nume:"Becul",c:"var(--bec)",a:"var(--bec-a)",hex:"#FFC83D"},
+  avion:{nr:3,nume:"Avionul",c:"var(--avion)",a:"var(--avion-a)",hex:"#38C6F4"},
+  telefon:{nr:4,nume:"Smartphone-ul",c:"var(--telefon)",a:"var(--telefon-a)",hex:"#B18CFF"}
+};
+const ORD = ["tipar","bec","avion","telefon"];
+
+/* ---------- desene SVG (proprii) ---------- */
+function svg(nume, fg, bg){
+  fg = fg || "#0F1630"; bg = bg || "#FFC83D";
+  const D = {
+    carte:`<svg viewBox="0 0 100 100"><path d="M48 26C34 18 18 18 6 22v58c12-4 28-4 42 4z" fill="${fg}"/><path d="M52 26c14-8 30-8 42-4v58c-12-4-28-4-42 4z" fill="${fg}"/><g stroke="${bg}" stroke-width="3.4" stroke-linecap="round"><path d="M14 38h26M14 48h26M14 58h26M14 68h18M60 38h26M60 48h26M60 58h26M60 68h18"/></g></svg>`,
+    bec:`<svg viewBox="0 0 100 100"><g stroke="${fg}" stroke-width="5" stroke-linecap="round"><path d="M50 4v8M18 18l6 6M82 18l-6 6M6 44h8M86 44h8"/></g><circle cx="50" cy="44" r="25" fill="${fg}"/><path d="M38 62h24l-3 14H41z" fill="${fg}"/><rect x="39" y="78" width="22" height="5" rx="2.5" fill="${fg}"/><rect x="40" y="86" width="20" height="5" rx="2.5" fill="${fg}"/><path d="M40 48l5-12 5 12 5-12 5 12" fill="none" stroke="${bg}" stroke-width="3.6" stroke-linejoin="round"/></svg>`,
+    avion:`<svg viewBox="0 0 100 100"><path d="M50 4c4 0 6 6 6 12v22l38 22v8L56 56v20l12 9v7l-18-5-18 5v-7l12-9V56L6 68v-8l38-22V16c0-6 2-12 6-12z" fill="${fg}" transform="rotate(45 50 50)"/></svg>`,
+    telefon:`<svg viewBox="0 0 100 100"><rect x="24" y="4" width="52" height="92" rx="10" fill="${fg}"/><rect x="30" y="13" width="40" height="70" rx="3" fill="${bg}"/><rect x="43" y="7" width="14" height="3" rx="1.5" fill="${bg}"/><circle cx="50" cy="89.5" r="3.2" fill="${bg}"/><g fill="${fg}"><rect x="34" y="18" width="9" height="9" rx="2"/><rect x="45.5" y="18" width="9" height="9" rx="2"/><rect x="57" y="18" width="9" height="9" rx="2"/><rect x="34" y="31" width="9" height="9" rx="2"/><rect x="45.5" y="31" width="9" height="9" rx="2"/><rect x="57" y="31" width="9" height="9" rx="2"/><rect x="34" y="44" width="9" height="9" rx="2"/><rect x="45.5" y="44" width="9" height="9" rx="2"/></g></svg>`,
+    mana:`<svg viewBox="0 0 100 100"><path d="M30 52V22a6 6 0 0 1 12 0v24V14a6 6 0 0 1 12 0v32V18a6 6 0 0 1 12 0v30-20a6 6 0 0 1 12 0v36c0 18-12 32-30 32-12 0-20-6-26-16L12 58a6 6 0 0 1 9-8z" fill="${fg}"/></svg>`,
+    stea:`<svg viewBox="0 0 100 100"><path d="M50 4l13 29 32 3-24 21 7 31-28-16-28 16 7-31L5 36l32-3z" fill="${fg}"/></svg>`,
+    ochi:`<svg viewBox="0 0 100 100"><path d="M4 50c12-20 28-30 46-30s34 10 46 30c-12 20-28 30-46 30S16 70 4 50z" fill="none" stroke="${fg}" stroke-width="7"/><circle cx="50" cy="50" r="14" fill="${fg}"/></svg>`,
+    joc:`<svg viewBox="0 0 100 100"><path d="M26 30h48c12 0 20 10 20 26 0 12-4 20-12 20-6 0-10-6-16-10H34c-6 4-10 10-16 10-8 0-12-8-12-20 0-16 8-26 20-26z" fill="${fg}"/><g fill="${bg}"><rect x="22" y="47" width="18" height="6" rx="3"/><rect x="28" y="41" width="6" height="18" rx="3"/><circle cx="66" cy="46" r="4"/><circle cx="76" cy="54" r="4"/></g></svg>`
+  };
+  return D[nume] || "";
+}
+function svgMare(nume, inv){
+  const c = INV[inv] ? INV[inv].hex : "#FFC83D";
+  const ink = "#0F1630";
+  const M = {
+    presa:`<svg viewBox="0 0 200 200"><rect x="40" y="20" width="120" height="16" rx="6" fill="${ink}"/><rect x="48" y="36" width="14" height="140" fill="${ink}"/><rect x="138" y="36" width="14" height="140" fill="${ink}"/><rect x="94" y="36" width="12" height="54" fill="${c}"/><rect x="58" y="54" width="84" height="10" rx="5" fill="${ink}"/><rect x="70" y="90" width="60" height="22" rx="4" fill="${c}"/><rect x="58" y="128" width="84" height="14" rx="3" fill="${ink}"/><g fill="${c}"><rect x="66" y="146" width="12" height="12" rx="2"/><rect x="82" y="146" width="12" height="12" rx="2"/><rect x="98" y="146" width="12" height="12" rx="2"/><rect x="114" y="146" width="12" height="12" rx="2"/></g><rect x="30" y="176" width="140" height="12" rx="6" fill="${ink}"/><text x="72" y="156" font-size="11" font-weight="900" fill="${ink}" font-family="Segoe UI,Arial">A</text><text x="88" y="156" font-size="11" font-weight="900" fill="${ink}" font-family="Segoe UI,Arial">B</text><text x="104" y="156" font-size="11" font-weight="900" fill="${ink}" font-family="Segoe UI,Arial">C</text></svg>`,
+    bec:`<svg viewBox="0 0 200 200"><circle cx="100" cy="86" r="70" fill="${c}" opacity=".25"/>${svgInner("bec",ink,c,40,26,120)}</svg>`,
+    luna:`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="${ink}"/><path d="M112 40a58 58 0 1 0 48 82 46 46 0 1 1-48-82z" fill="${c}"/><g fill="#fff"><circle cx="58" cy="60" r="3"/><circle cx="150" cy="56" r="2.5"/><circle cx="70" cy="150" r="2.5"/><circle cx="44" cy="110" r="2"/></g><text x="118" y="104" font-size="26" font-weight="900" fill="#fff" font-family="Segoe UI,Arial">z</text><text x="134" y="84" font-size="20" font-weight="900" fill="#fff" font-family="Segoe UI,Arial">z</text></svg>`,
+    aripa:`<svg viewBox="0 0 200 200"><path d="M20 120c30-50 70-70 120-60l40 10-40 6c-40 0-70 20-120 44z" fill="${c}"/><path d="M60 92l14-30M92 78l10-28M124 70l6-26" stroke="${ink}" stroke-width="6" stroke-linecap="round"/><path d="M40 160l120-30" stroke="${ink}" stroke-width="10" stroke-linecap="round"/><path d="M150 120l20 10-24 6" fill="none" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/><path d="M40 170c40-14 80-22 120-24" stroke="${ink}" stroke-width="4" stroke-dasharray="8 8" fill="none"/></svg>`,
+    "creier-stiri":`<svg viewBox="0 0 200 200"><rect x="20" y="30" width="160" height="104" rx="12" fill="${ink}"/><rect x="32" y="42" width="136" height="70" rx="6" fill="${c}"/>${svgInner("avion",ink,c,70,48,60)}<rect x="32" y="116" width="80" height="8" rx="4" fill="#fff"/><rect x="118" y="116" width="50" height="8" rx="4" fill="#FF5C8A"/><rect x="88" y="134" width="24" height="20" fill="${ink}"/><rect x="60" y="154" width="80" height="12" rx="6" fill="${ink}"/><text x="40" y="104" font-size="18" font-weight="900" fill="${ink}" font-family="Segoe UI,Arial">ȘTIRI</text></svg>`,
+    gorila:`<svg viewBox="0 0 200 200"><rect x="6" y="20" width="188" height="160" rx="14" fill="#dfe5f3"/><path d="M6 150h188" stroke="#b8c2e0" stroke-width="3"/>${["#fff","#fff","#0F1630","#0F1630"].map((col,i)=>{const x=[34,160,58,140][i],y=[98,92,128,124][i];return `<circle cx="${x}" cy="${y-26}" r="9" fill="#e9b48a"/><rect x="${x-10}" y="${y-16}" width="20" height="30" rx="6" fill="${col}" stroke="#0F1630" stroke-width="2"/><path d="M${x-6} ${y+14}v18M${x+6} ${y+14}v18" stroke="#0F1630" stroke-width="4" stroke-linecap="round"/>`}).join("")}<circle cx="100" cy="52" r="7" fill="#FF8A4C"/><path d="M48 80 Q100 20 152 76" fill="none" stroke="#FF8A4C" stroke-width="2.5" stroke-dasharray="5 5"/><g transform="translate(100 112)"><ellipse cx="0" cy="8" rx="20" ry="26" fill="#3b3b3b"/><circle cx="0" cy="-24" r="13" fill="#3b3b3b"/><ellipse cx="0" cy="-21" rx="7" ry="6" fill="#8a7a6a"/><path d="M-18 -4c-14 8-18 20-14 34M18 -4c14 8 18 20 14 34" stroke="#3b3b3b" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M-9 32v18M9 32v18" stroke="#3b3b3b" stroke-width="10" stroke-linecap="round"/></g><g transform="translate(150 150)"><circle r="20" fill="${c}"/><text x="0" y="10" text-anchor="middle" font-size="28" font-weight="900" fill="${ink}" font-family="Segoe UI,Arial">?</text></g></svg>`,
+    cantar:`<svg viewBox="0 0 200 200"><rect x="96" y="40" width="8" height="130" fill="${ink}"/><rect x="60" y="170" width="80" height="12" rx="6" fill="${ink}"/><rect x="30" y="52" width="140" height="8" rx="4" fill="${ink}"/><circle cx="100" cy="44" r="10" fill="${c}"/><path d="M40 60l-22 52h44z" fill="none" stroke="${ink}" stroke-width="3"/><path d="M160 60l-22 52h44z" fill="none" stroke="${ink}" stroke-width="3"/><path d="M14 112h52a26 10 0 0 1-52 0z" fill="${ink}"/><path d="M134 112h52a26 10 0 0 1-52 0z" fill="${ink}"/>${svgInner("telefon",c,ink,20,64,42)}<g transform="translate(144 70)"><circle cx="16" cy="12" r="10" fill="${c}"/><path d="M0 40c0-12 8-18 16-18s16 6 16 18z" fill="${c}"/></g></svg>`
+  };
+  return M[nume] || "";
+}
+function svgInner(nume, fg, bg, x, y, s){
+  const t = svg(nume, fg, bg).replace('<svg viewBox="0 0 100 100">', "").replace("</svg>", "");
+  return `<g transform="translate(${x} ${y}) scale(${s/100})">${t}</g>`;
+}
+function svgCreier(){
+  const ink="#0F1630";
+  const app = (inv,x,y) => `<g transform="translate(${x} ${y})"><circle r="62" fill="${INV[inv].hex}"/>${svgInner(inv==="tipar"?"carte":inv,ink,INV[inv].hex,-38,-38,76)}</g>`;
+  return `<svg viewBox="0 0 600 600"><path d="M300 80c-40-40-120-30-140 20-60-10-100 50-80 100-50 30-50 110 0 140-10 60 50 110 110 100 20 50 90 60 120 20 40 40 120 30 140-20 60 10 100-50 80-100 50-30 50-110 0-140 10-60-50-110-110-100-20-50-90-60-120-20z" fill="#1E2A52"/><path d="M300 90v410" stroke="#2f3f78" stroke-width="10" stroke-linecap="round"/><path d="M170 190c40 10 60 40 60 80M430 190c-40 10-60 40-60 80M150 360c50-10 90 10 110 50M450 360c-50-10-90 10-110 50" stroke="#2f3f78" stroke-width="10" fill="none" stroke-linecap="round"/>${app("tipar",200,200)}${app("bec",400,200)}${app("avion",200,400)}${app("telefon",400,400)}<g transform="translate(470 70)"><rect x="-74" y="-26" width="148" height="52" rx="26" fill="#34D399"/><text x="0" y="10" text-anchor="middle" font-size="28" font-weight="900" fill="${ink}" font-family="Segoe UI,Arial">UPDATE</text></g></svg>`;
+}
+function svgCap(){
+  return `<svg viewBox="0 0 470 560"><path d="M250 30c-120 0-200 80-200 190 0 60 20 100 40 130l-10 70c-2 14 8 26 22 26h60l10 60c2 14 14 24 28 24h100c14 0 24-12 22-26l-6-40c80-30 134-110 134-220C450 120 370 30 250 30z" fill="#1E2A52"/><text x="250" y="300" text-anchor="middle" font-size="260" font-weight="900" fill="#FFC83D" font-family="Segoe UI Black,Segoe UI,Arial">?</text>${["tipar","bec","avion","telefon"].map((k,i)=>`<circle cx="${80+i*100}" cy="${500-((i%2)*20)}" r="14" fill="${INV[k].hex}" opacity=".55"/>`).join("")}</svg>`;
+}
+
+/* ---------- ajutoare ---------- */
+function esc(t){ return String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function md(t){ return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2"); }
+function fir(inv, inchis){
+  return `<div class="fir">${ORD.map(k => `<i class="${(!inv || k===inv) ? "" : "mic"}" style="background:${INV[k].c}"></i>`).join("")}</div>`;
+}
+const SAGEATA = `<svg viewBox="0 0 24 24"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function varianteHTML(v, culoare, corect){
+  return v.map((t,i) => `<div class="var${i===corect?" corect":""}"><span class="lit" style="background:${culoare}">${"ABC"[i]}</span><span class="t fit">${md(t)}</span></div>`).join("");
+}
+function panouriScor(){
+  return `<div class="panouri">
+    <div class="panou s"><div class="n">STÂNGA</div><div class="v" data-val="s">0</div><div class="butoane"><button class="plus" data-scor="s+">+1</button><button class="minus" data-scor="s-">−1</button></div></div>
+    <div class="panou d"><div class="n">DREAPTA</div><div class="v" data-val="d">0</div><div class="butoane"><button class="plus" data-scor="d+">+1</button><button class="minus" data-scor="d-">−1</button></div></div>
+  </div>`;
+}
+
+/* ---------- randarea slide-urilor ---------- */
+const R = {
+  coperta: s => `<section class="slide inchis coperta"><div class="abs kicker">${esc(s.kicker)}</div><h1 class="abs negru">${esc(s.titlu)}</h1><div class="abs sub">${esc(s.subtitlu)}</div><div class="abs r3">${esc(s.rand3)}</div>${svgCreier()}</section>`,
+  maini: s => `<section class="slide inchis maini"><h2 class="abs negru fit">${esc(s.titlu)}</h2><div class="mana">${svg("mana","#FFC83D")}</div><div class="abs q">${md(s.intrebare||"")}</div>${s.randuri.map((r,i) => `<div class="abs rand" style="top:${338+i*154}px"><div class="cerc" style="background:${INV[r.inv].c}">${svg(r.inv==="tipar"?"carte":r.inv,"#0F1630",INV[r.inv].hex)}</div><span>${md(r.text)}</span></div>`).join("")}</section>`,
+  fir: s => `<section class="slide deschis fir-s"><h2 class="abs negru fit">${md(s.titlu)}</h2><div class="abs linie"></div>${s.coloane.map((c,i) => `<div class="abs col" style="left:${100+i*360}px"><div class="cerc" style="background:${INV[c.inv].c}">${svg(c.inv==="tipar"?"carte":c.inv,"#0F1630",INV[c.inv].hex)}</div><div class="an" style="color:${INV[c.inv].a}">${esc(c.an)}</div><div class="nume negru">${esc(c.nume)}</div><div class="cardul"><div><em>ne-a dat</em>${esc(c.dat)}</div><div><em>ne-a luat</em><b>${esc(c.luat)}</b></div><div><em>procesul psihic</em><b style="color:${INV[c.inv].a}">${esc(c.proces)}</b></div></div></div>`).join("")}</section>`,
+  reguli: s => `<section class="slide inchis reguli"><h2 class="abs negru">${esc(s.titlu)}</h2><ul class="abs">${s.randuri.map((r,i) => `<li><i style="background:${INV[ORD[i%4]].c}"></i><span>${md(r)}</span></li>`).join("")}</ul>${panouriScor()}<div class="abs nota">Scorul stă și jos, pe ecran: apăsați pe numele echipei pentru +1.</div></section>`,
+  deschidere: s => {
+    const v = INV[s.inv], k = s.carlig;
+    let card = "";
+    if (k.fel === "intrebare") {
+      card = `<div class="cardul-mare are-raspuns"><span class="insigna" style="background:${v.c}">${svg("mana","#0F1630")} ${esc(k.eticheta)}</span><div class="intr fit">${md(k.intrebare)}</div><div class="variante">${varianteHTML(k.variante, v.c, k.corect)}</div><div class="zona"><button class="btn-raspuns" data-raspuns>${svg("ochi","#0F1630")}Arată răspunsul</button><div class="expl fit"><span class="de-ce">${"ABC"[k.corect]}: </span>${md(k.explicatie)}${k.sursa ? `<div class="sursa">${esc(k.sursa)}</div>` : ""}</div></div></div>`;
+    } else if (k.fel === "cifra") {
+      card = `<div class="cardul-mare"><div class="cifra-mare negru" style="color:${v.c}">${esc(k.cifra)}</div><div class="cifra-text fit">${md(k.text)}</div></div>`;
+    } else if (k.fel === "dublat") {
+      card = `<div class="cardul-mare are-raspuns dublat"><svg class="triunghi" viewBox="0 0 520 440"><path d="M260 14 506 426H14z" fill="#0F1630" stroke="${v.hex}" stroke-width="10" stroke-linejoin="round"/><text x="260" y="215" text-anchor="middle" font-size="52" font-weight="900" fill="#fff" font-family="Segoe UI,Arial">${esc(k.randuri[0])}</text><text x="260" y="292" text-anchor="middle" font-size="52" font-weight="900" fill="#fff" font-family="Segoe UI,Arial">${esc(k.randuri[1])}</text><text x="260" y="384" text-anchor="middle" font-size="42" font-weight="900" fill="#fff" font-family="Segoe UI,Arial"><tspan class="dublu">${esc(k.randuri[2].split(" ")[0])}</tspan> ${esc(k.randuri[2].split(" ").slice(1).join(" "))}</text></svg><span class="insigna" style="background:${v.c};left:600px">${esc(k.eticheta)}</span><div class="zona" style="left:600px;top:110px;width:792px;height:360px"><button class="btn-raspuns" data-raspuns style="min-width:440px">${svg("ochi","#0F1630")}${esc(k.buton)}</button><div class="expl fit" style="font-size:36px">${md(k.explicatie)}</div></div></div>`;
+    } else if (k.fel === "stroop") {
+      card = `<div class="cardul-mare are-raspuns"><span class="insigna" style="background:${v.c}">${esc(k.eticheta)}</span><div class="stroop">${k.cuvinte.map(c => `<span style="color:${c[1]}">${esc(c[0])}</span>`).join("")}</div><div class="zona"><button class="btn-raspuns" data-raspuns>${svg("ochi","#0F1630")}${esc(k.buton)}</button><div class="expl fit">${md(k.explicatie)}</div></div></div>`;
+    } else if (k.fel === "experiment") {
+      card = `<div class="cardul-mare are-raspuns"><span class="insigna" style="background:${v.c}">${esc(k.eticheta)}</span><div class="exp-titlu" style="color:${v.c}">${esc(k.titlu)}</div><ol class="exp-pasi">${k.pasi.map((p,i)=>`<li><i style="background:${v.c}">${i+1}</i><span>${md(p)}</span></li>`).join("")}</ol><div class="zona" style="top:352px"><button class="btn-raspuns" data-raspuns style="left:auto;right:0;transform:translateY(-50%)">${esc(k.buton)}</button><div class="expl fit" style="top:12px">${md(k.explicatie)}</div></div></div>`;
+    }
+    return `<section class="slide inchis desch"><div class="abs nr negru" style="color:${v.c}">${String(v.nr).padStart(2,"0")}</div><div class="abs kicker">Invenția ${v.nr} din 4${s.concept ? " · " + esc(s.concept) : ""}</div><h2 class="abs negru">${esc(v.nume)}</h2><div class="abs an"><b style="color:${v.c}">${esc(s.an)}</b> · ${esc(s.autor)}</div><div class="ilustr">${svg(s.inv==="tipar"?"carte":s.inv, v.hex, "#1E2A52")}</div>${card}</section>`;
+  },
+  continut: s => {
+    const v = INV[s.inv], n = s.puncte.length, pas = 560 / n;
+    return `<section class="slide deschis cont"><h2 class="abs negru fit">${md(s.titlu)}</h2>${fir(s.inv)}${s.puncte.map((p,i) => `<div class="abs punct" style="top:${205+i*pas}px;height:${pas-14}px"><div class="cerc" style="background:${v.c}">${i+1}</div><div class="t fit" style="height:${pas-14}px">${md(p)}</div></div>`).join("")}<div class="ilustr">${svgMare(s.desen, s.inv)}<div class="leg">${esc(s.legenda || "Ilustrație proprie")}</div></div></section>`;
+  },
+  experiment: s => {
+    const v = INV[s.inv], n = s.cuvinte.length;
+    return `<section class="slide inchis copist are-raspuns"><h2 class="abs negru">${esc(s.titlu)}</h2>${fir(s.inv, true)}<div class="abs instr">${md(s.instructiune)}</div><div class="zona-l"><button class="btn-raspuns" data-raspuns>${svg("carte","#0F1630","#fff")} ${esc(s.buton)}</button><div class="lista">${s.cuvinte.map((w,i) => `<div class="${i===0||i===n-1?"cap":""}" style="${i===0||i===n-1?`background:${v.c}`:""}">${esc(w)}</div>`).join("")}</div><div class="lista-expl">${md(s.explicatie)}</div></div></section>`;
+  },
+  runda: s => {
+    const v = s.inv ? INV[s.inv] : null;
+    const culoare = s.aur ? "var(--aur)" : v.c;
+    let ins;
+    if (s.aur) ins = `${svg("stea","#0F1630")} Întrebarea de aur · 2 puncte`;
+    else if (s.runda === "departajare") ins = `Departajare · doar la egalitate`;
+    else ins = `Runda ${s.runda} din 4 · ${s.puncte} punct`;
+    const bare = s.bare ? `<div class="bare">${s.bare.map((b,i) => `<div class="bara"><span class="et">${esc(b.eticheta)}</span><span class="b" data-w="${Math.round(b.valoare / s.bare[0].valoare * 760)}" style="background:${i===0?"#FF5C8A":"var(--avion)"}">${b.valoare.toLocaleString("ro-RO")}</span></div>`).join("")}</div>` : "";
+    return `<section class="slide inchis runda are-raspuns"><span class="insigna" style="background:${culoare}">${ins}</span>${s.aur ? fir(null, true) : fir(s.inv, true)}<div class="intr fit">${md(s.intrebare)}</div><div class="variante">${varianteHTML(s.variante, culoare, s.corect)}</div><div class="zona"><button class="btn-raspuns" data-raspuns>${svg("ochi","#0F1630")}Arată răspunsul</button><div class="expl fit">${bare}<span class="de-ce">${"ABC"[s.corect]}: </span>${md(s.explicatie)}${s.sursa ? `<div class="sursa">${esc(s.sursa)}</div>` : ""}</div></div></section>`;
+  },
+  iluzie: s => {
+    const v = INV[s.inv];
+    const fin = (x, y, sens) => `<path d="M${x} ${y}l${sens*-46} -40M${x} ${y}l${sens*-46} 40" stroke="#fff" stroke-width="12" stroke-linecap="round" fill="none"/>`;
+    return `<section class="slide inchis iluzie are-raspuns"><h2 class="abs negru">${esc(s.titlu)}</h2>${fir(s.inv, true)}<svg class="ml" viewBox="0 0 1000 420"><g><line x1="200" y1="110" x2="800" y2="110" stroke="#fff" stroke-width="12" stroke-linecap="round"/>${fin(200,110,1)}${fin(800,110,-1)}</g><g><line x1="200" y1="310" x2="800" y2="310" stroke="#fff" stroke-width="12" stroke-linecap="round"/>${fin(200,310,-1)}${fin(800,310,1)}</g><text x="100" y="124" font-size="44" font-weight="900" fill="${v.hex}" font-family="Segoe UI,Arial">A</text><text x="100" y="324" font-size="44" font-weight="900" fill="${v.hex}" font-family="Segoe UI,Arial">B</text><g class="ghidaj"><line x1="200" y1="40" x2="200" y2="380" stroke="${v.hex}" stroke-width="6" stroke-dasharray="16 12"/><line x1="800" y1="40" x2="800" y2="380" stroke="${v.hex}" stroke-width="6" stroke-dasharray="16 12"/><rect x="200" y="196" width="600" height="28" rx="14" fill="${v.hex}"/></g></svg><div class="zona"><button class="btn-raspuns" data-raspuns>${svg("ochi","#0F1630")}${esc(s.buton)}</button><div class="expl fit"><span class="de-ce">Răspunsul: </span>${md(s.explicatie)}</div></div></section>`;
+  },
+  scor: s => `<section class="slide inchis scor"><h2 class="abs negru">${esc(s.titlu)}</h2>${panouriScor()}<div class="vs negru">VS</div><div class="abs mesaj">${esc(s.mesaj)}</div></section>`,
+  reflectie: s => `<section class="slide inchis refl">${svgCap()}<div class="abs kicker">${esc(s.kicker)}</div><h2 class="abs negru fit">${esc(s.titlu)}</h2><div class="abs q fit">${md(s.intrebare)}</div></section>`,
+  final: s => `<section class="slide inchis fin"><h2 class="abs negru fit">${esc(s.titlu)}</h2>${s.randuri.map((r,i)=>`<div class="abs r" style="top:${230+i*90}px">${md(r)}</div>`).join("")}<div class="icoane">${ORD.map(k=>`<div style="background:${INV[k].c}">${svg(k==="tipar"?"carte":k,"#0F1630",INV[k].hex)}</div>`).join("")}</div><div class="abs multumesc negru">${esc(s.multumire)}</div><a class="btn-joc fisa" href="fisa/index.html">${svg("carte","#0F1630","#fff")} Fișa clasei</a><a class="btn-joc" href="joc/index.html">${svg("joc","#0F1630","#34D399")} Joacă Duelul minților</a></section>`,
+  glosar: s => `<section class="slide deschis glos"><h2 class="abs negru">${esc(s.titlu)}</h2>${fir(null)}<div class="grila">${DATE.glosar.slice(s.de||0, s.pana||DATE.glosar.length).map((g,i)=>`<div class="g fit" style="border-color:${INV[ORD[i%4]].c}"><b>${esc(g[0])}</b>${esc(g[1])}</div>`).join("")}</div></section>`,
+  surse: s => `<section class="slide deschis surse"><h2 class="abs negru">${esc(s.titlu)}</h2>${fir(null)}<ol>${DATE.surseSlide.map(t=>`<li><span>${esc(t)}</span></li>`).join("")}</ol></section>`
+};
+function titluSlide(s){
+  if (s.tip === "deschidere") return INV[s.inv].nume + " · " + s.an;
+  if (s.tip === "runda") return s.aur ? "Întrebarea de aur" : s.runda === "departajare" ? "Departajare" : "Runda " + s.runda + ": " + s.intrebare;
+  return (s.titlu || "").replace(/\*\*/g, "");
+}
+
+const S = DATE.slides;
+scena.innerHTML = S.map(s => R[s.tip](s)).join("");
+const EL = [...scena.querySelectorAll(".slide")];
+EL.forEach((e,i) => { e.dataset.i = i; e.setAttribute("aria-label", "Slide " + (i+1) + ": " + titluSlide(S[i])); });
+
+/* micșorează textul care nu încape în caseta lui */
+function potriveste(root){
+  root.querySelectorAll(".fit").forEach(el => {
+    el.style.fontSize = "";
+    let fs = parseFloat(getComputedStyle(el).fontSize), pas = 0;
+    while ((el.scrollHeight > el.clientHeight + Math.max(2, fs * 0.25) || el.scrollWidth > el.clientWidth + 1) && pas < 40 && fs > 14) {
+      fs *= 0.95; el.style.fontSize = fs + "px"; pas++;
+    }
+  });
+}
+
+/* ---------- scalarea ---------- */
+function scaleaza(){
+  const w = innerWidth, h = innerHeight, k = Math.min(w / 1600, h / 900);
+  scena.style.transform = `translate(${(w - 1600*k)/2}px, ${(h - 900*k)/2}px) scale(${k})`;
+}
+addEventListener("resize", scaleaza);
+scaleaza();
+
+/* ---------- navigarea ---------- */
+let cur = 0;
+function areRaspuns(i){ return EL[i].classList.contains("are-raspuns") || !!EL[i].querySelector(".are-raspuns"); }
+function esteDezvaluit(i){ return EL[i].classList.contains("dezvaluit") || !!EL[i].querySelector(".dezvaluit"); }
+function tintaRaspuns(i){ return EL[i].classList.contains("are-raspuns") ? EL[i] : EL[i].querySelector(".are-raspuns"); }
+function dezvaluie(i, da){
+  const t = tintaRaspuns(i); if (!t) return;
+  const v = da === undefined ? !t.classList.contains("dezvaluit") : da;
+  t.classList.toggle("dezvaluit", v);
+  t.querySelectorAll(".bara .b").forEach(b => b.style.width = v ? b.dataset.w + "px" : "0");
+  if (v) requestAnimationFrame(() => potriveste(t));
+}
+function arata(i, directie){
+  i = Math.max(0, Math.min(EL.length - 1, i));
+  EL[cur].classList.remove("activ");
+  cur = i;
+  EL[i].classList.toggle("inapoi", directie < 0);
+  EL[i].classList.add("activ");
+  potriveste(EL[i]);
+  $("contor").textContent = (i + 1) + " / " + EL.length;
+  history.replaceState(null, "", "#" + (i + 1));
+  try { sessionStorage.setItem("update-creier-slide", String(i)); } catch(e){}
+  if ($("note").classList.contains("vizibil")) scrieNote();
+  if ($("meniu").classList.contains("vizibil")) scrieMeniu();
+}
+function inainte(){
+  if (areRaspuns(cur) && !esteDezvaluit(cur)) { dezvaluie(cur, true); return; }
+  if (cur < EL.length - 1) arata(cur + 1, 1);
+}
+function inapoi(){ if (cur > 0) arata(cur - 1, -1); }
+
+/* ---------- scorul ---------- */
+const CHEIE = "update-creier-scor";
+let scor = { s:0, d:0 };
+try { const t = JSON.parse(localStorage.getItem(CHEIE)); if (t && typeof t.s === "number") scor = t; } catch(e){}
+function scrieScor(salt){
+  document.querySelectorAll("[data-val]").forEach(e => {
+    e.textContent = scor[e.dataset.val];
+    if (salt === e.dataset.val) { e.classList.remove("salt"); void e.offsetWidth; e.classList.add("salt"); }
+  });
+  try { localStorage.setItem(CHEIE, JSON.stringify(scor)); } catch(e){}
+}
+function puncteaza(cod){
+  const echipa = cod[0], semn = cod[1] === "+" ? 1 : -1;
+  scor[echipa] = Math.max(0, scor[echipa] + semn);
+  scrieScor(echipa);
+}
+scrieScor();
+
+/* ---------- note ---------- */
+function minute(sec){ sec = Math.round(sec); return Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0"); }
+function scrieNote(){
+  const s = S[cur];
+  $("noteTitlu").textContent = "Note · slide " + (cur+1) + " din " + EL.length + (s.durata ? " · cam " + minute(s.durata) : "") + (s.ceas ? " · ținta pe ceas: " + minute(s.ceas) : "");
+  $("noteText").innerHTML = md(s.note || "").replace(/\[([^\]]+)\]/g, "<i>[$1]</i>");
+  $("noteText").scrollTop = 0;
+}
+function comutaNote(v){
+  const n = $("note"); const da = v === undefined ? !n.classList.contains("vizibil") : v;
+  n.classList.toggle("vizibil", da); if (da) scrieNote();
+}
+
+/* ---------- meniul ---------- */
+function scrieMeniu(){
+  let html = "", sect = null;
+  S.forEach((s,i) => {
+    if (s.sectiune && s.sectiune !== sect) { sect = s.sectiune; html += `<div class="sectiune">${esc(sect)}</div>`; }
+    const c = s.inv ? INV[s.inv].hex : (s.aur ? "#FFC83D" : "#3a4a85");
+    html += `<button data-mergi="${i}" class="${i===cur?"cur":""}" style="border-left-color:${c}"><small>${i+1}</small>${esc(titluSlide(s))}</button>`;
+  });
+  $("mLista").innerHTML = html;
+}
+function comutaMeniu(v){
+  const m = $("meniu"); const da = v === undefined ? !m.classList.contains("vizibil") : v;
+  m.classList.toggle("vizibil", da); if (da) scrieMeniu();
+}
+function ecranComplet(){
+  const d = document;
+  if (!d.fullscreenElement && !d.webkitFullscreenElement) {
+    const el = d.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (f) { try { const p = f.call(el); if (p && p.catch) p.catch(()=>{}); } catch(e){} }
+  } else { const f = d.exitFullscreen || d.webkitExitFullscreen; if (f) f.call(d); }
+}
+function comutaScorbar(){ $("scorbar").classList.toggle("ascuns"); }
+
+/* ---------- tabla: fără meniu la apăsare lungă, fără tras de imagini ---------- */
+document.addEventListener("contextmenu", e => { if (!e.target.closest("#note .text")) e.preventDefault(); });
+document.addEventListener("dragstart", e => e.preventDefault());
+
+/* ---------- evenimente ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-scor],[data-raspuns],[data-mergi]");
+  if (b) {
+    e.stopPropagation();
+    if (b.dataset.scor) puncteaza(b.dataset.scor);
+    else if (b.hasAttribute("data-raspuns")) dezvaluie(cur, true);
+    else if (b.dataset.mergi) { comutaMeniu(false); arata(+b.dataset.mergi, +b.dataset.mergi >= cur ? 1 : -1); }
+    b.blur(); return;
+  }
+  if (e.target.closest("button")) { setTimeout(() => e.target.closest("button") && e.target.closest("button").blur(), 0); }
+});
+$("inapoi").onclick = inapoi;
+$("inainte").onclick = inainte;
+$("btnNote").onclick = () => comutaNote();
+$("noteX").onclick = () => comutaNote(false);
+$("btnMeniu").onclick = () => comutaMeniu();
+$("mX").onclick = () => comutaMeniu(false);
+$("mEcran").onclick = ecranComplet;
+$("mNote").onclick = () => { comutaMeniu(false); comutaNote(true); };
+$("mScor").onclick = comutaScorbar;
+$("mZero").onclick = () => { if (confirm("Punem scorul la 0 : 0?")) { scor = {s:0,d:0}; scrieScor(); } };
+
+/* atingere pe jumătatea stângă / dreaptă și glisare */
+let atingere = null, glisat = false;
+scena.addEventListener("touchstart", e => { if (e.touches.length === 1) atingere = { x:e.touches[0].clientX, y:e.touches[0].clientY, t:Date.now() }; glisat = false; }, { passive:true });
+scena.addEventListener("touchend", e => {
+  if (!atingere) return;
+  const t = e.changedTouches[0], dx = t.clientX - atingere.x, dy = t.clientY - atingere.y;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3 && Date.now() - atingere.t < 900) {
+    glisat = true; if (dx < 0) inainte(); else inapoi();
+  }
+  atingere = null;
+}, { passive:true });
+scena.addEventListener("click", e => {
+  if (glisat) { glisat = false; return; }
+  if (e.target.closest("a,button,input")) return;
+  if (e.clientX >= innerWidth / 2) inainte(); else inapoi();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key;
+  if (k === "Escape") { comutaMeniu(false); comutaNote(false); return; }
+  if ($("meniu").classList.contains("vizibil") && k !== "m" && k !== "M" && k !== "f" && k !== "F") return;
+  if (k === "ArrowRight" || k === "PageDown" || k === " " || k === "Spacebar" || k === "Enter" || k === "ArrowDown") { e.preventDefault(); inainte(); }
+  else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace" || k === "ArrowUp") { e.preventDefault(); inapoi(); }
+  else if (k === "Home") { e.preventDefault(); arata(0, -1); }
+  else if (k === "End") { e.preventDefault(); arata(EL.length - 1, 1); }
+  else if (e.code === "KeyF") ecranComplet();
+  else if (e.code === "KeyN") comutaNote();
+  else if (e.code === "KeyM") comutaMeniu();
+  else if (e.code === "KeyS") comutaScorbar();
+  else if (e.code === "KeyR") dezvaluie(cur);
+  else if (e.code === "Digit1" || e.code === "Numpad1") puncteaza(e.shiftKey ? "s-" : "s+");
+  else if (e.code === "Digit2" || e.code === "Numpad2") puncteaza(e.shiftKey ? "d-" : "d+");
+});
+
+/* pornirea: slide-ul din adresă (#7) sau primul */
+let start = parseInt((location.hash || "").slice(1), 10);
+if (!(start >= 1)) { try { start = (+sessionStorage.getItem("update-creier-slide") || 0) + 1; } catch(e){ start = 1; } }
+arata(start - 1, 1);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => potriveste(EL[cur]));
+window.__prez = { arata, inainte, inapoi, get cur(){ return cur; }, get scor(){ return scor; }, total: EL.length };
+})();
+</script>
+</body>
+</html>

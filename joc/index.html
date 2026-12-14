@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Duelul minților: psihologia a 4 invenții</title>
+<style>
+  :root{
+    --fundal:#0a0f24; --panou:#141c3d; --panou2:#1d2754; --alb:#ffffff; --gri:#c9d1ee;
+    --galben:#ffd23f; --verde:#22c55e; --rosu:#ef4444;
+    --stanga:#ff8a1f; --dreapta:#29d9ff;
+    --A:#c81e3a; --B:#1d5fd0; --C:#a85f00; --D:#178a48;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--fundal);color:var(--alb);
+    font-family:"Segoe UI",Arial,Helvetica,sans-serif;overflow:hidden;user-select:none}
+  button{font-family:inherit;cursor:pointer;border:none;color:var(--alb)}
+  .ecran{position:absolute;inset:0;display:none;flex-direction:column}
+  .ecran.activ{display:flex;animation:intra .25s ease-out}
+  @keyframes intra{from{opacity:0}to{opacity:1}}
+
+  /* ---------- START ---------- */
+  #start{align-items:center;justify-content:center;gap:2.2vh;padding:3vh 4vw;text-align:center;
+    background:radial-gradient(ellipse at center,#1b2a6b 0%,var(--fundal) 70%)}
+  .sigla{font-size:clamp(44px,9vw,12.96vh);font-weight:900;letter-spacing:.02em;line-height:1;
+    color:var(--galben);text-shadow:0 6px 0 #a5520a}
+  .subtitlu{font-size:clamp(20px,2.8vw,3.70vh);font-weight:700;color:var(--alb)}
+  .echipe-start{display:flex;gap:3vw;align-items:center;justify-content:center;flex-wrap:wrap}
+  .echipa-input{display:flex;flex-direction:column;gap:.8vh;align-items:center}
+  .echipa-input label{font-size:clamp(16px,1.8vw,2.41vh);font-weight:700;color:var(--gri)}
+  .echipa-input input{font:inherit;font-size:clamp(24px,3vw,4.26vh);font-weight:900;text-align:center;
+    width:min(34vw,460px);padding:.35em .5em;border-radius:14px;border:5px solid;background:#060a1a;color:var(--alb)}
+  #numeStanga{border-color:var(--stanga)} #numeDreapta{border-color:var(--dreapta)}
+  .vs{font-size:clamp(30px,4vw,5.93vh);font-weight:900;color:var(--galben)}
+  .btn-mare{font-size:clamp(24px,3vw,4.26vh);font-weight:900;padding:.45em 1.4em;border-radius:18px;
+    background:var(--galben);color:#1a1300;box-shadow:0 6px 0 #a5520a}
+  .btn-mare:active{transform:translateY(4px);box-shadow:0 2px 0 #a5520a}
+  .runde-alege{display:flex;gap:1vw;flex-wrap:wrap;justify-content:center;align-items:center}
+  .runde-alege span{font-size:clamp(14px,1.5vw,2.04vh);color:var(--gri);font-weight:600}
+  .btn-mic{font-size:clamp(14px,1.5vw,2.04vh);font-weight:700;padding:.4em .9em;border-radius:12px;background:var(--panou2)}
+  .btn-mic:hover{background:#2c3a7a}
+  .taste{font-size:clamp(13px,1.35vw,1.85vh);color:var(--gri);line-height:1.5}
+  .taste b{color:var(--alb);background:#26315f;padding:0 .35em;border-radius:6px}
+
+  /* ---------- SCOR (mereu vizibil) ---------- */
+  .bara-scor{display:flex;align-items:stretch;justify-content:space-between;gap:1vw;padding:1vh 1.2vw;background:#060a1a}
+  .scor-echipa{flex:0 0 31%;display:flex;align-items:center;gap:1vw;padding:.4vh 1vw;border-radius:16px;background:var(--panou)}
+  .scor-echipa.stanga{border-left:12px solid var(--stanga)}
+  .scor-echipa.dreapta{border-right:12px solid var(--dreapta);flex-direction:row-reverse;text-align:right}
+  .scor-nume{font-size:clamp(18px,2.4vw,3.70vh);font-weight:900;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .stanga .scor-nume{color:var(--stanga)} .dreapta .scor-nume{color:var(--dreapta)}
+  .scor-val{font-size:clamp(40px,6.2vw,9.63vh);font-weight:900;line-height:1;min-width:1.3em;text-align:center}
+  .scor-val.salt{animation:salt .45s ease-out}
+  @keyframes salt{0%{transform:scale(1)}40%{transform:scale(1.35);color:var(--galben)}100%{transform:scale(1)}}
+  .scor-mijloc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;padding-top:max(46px,calc(2.8vh + 12px))}
+  .eticheta-runda{font-size:clamp(16px,2vw,2.96vh);font-weight:900;color:var(--galben);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .contor{font-size:clamp(13px,1.4vw,2.04vh);color:var(--gri);font-weight:600}
+
+  /* ---------- INTREBARE ---------- */
+  #joc .continut{flex:1;display:flex;flex-direction:column;padding:1.2vh 2vw .6vh;gap:1.2vh;min-height:0}
+  .rand-sus{display:flex;align-items:center;gap:1.4vw}
+  .tip{font-size:clamp(14px,1.6vw,2.41vh);font-weight:900;padding:.25em .8em;border-radius:999px;background:var(--panou2);color:var(--galben);white-space:nowrap}
+  .special{font-size:clamp(14px,1.6vw,2.41vh);font-weight:900;padding:.25em .8em;border-radius:999px;white-space:nowrap;display:none}
+  .special.dublu{display:inline-block;background:var(--galben);color:#1a1300}
+  .special.prof{display:inline-block;background:#d946ef;color:#fff}
+  .cronometru{margin-left:auto;display:flex;align-items:center;gap:1vw}
+  .cron-nr{font-size:clamp(34px,5vw,7.78vh);font-weight:900;min-width:1.6em;text-align:center;line-height:1}
+  .cron-nr.urgent{color:var(--rosu)}
+  .cron-nr.gata{color:var(--rosu);animation:clipire .5s 3}
+  @keyframes clipire{50%{opacity:.2}}
+  .cron-bara{width:min(22vw,320px);height:clamp(14px,2vh,24px);background:#26315f;border-radius:99px;overflow:hidden}
+  .cron-umplere{height:100%;width:100%;background:var(--verde);transition:width .25s linear,background-color .3s}
+  .text-intrebare{font-size:clamp(26px,3.6vw,5.74vh);font-weight:800;line-height:1.18;text-align:center;
+    padding:1vh 1vw;flex:0 0 auto}
+  .variante{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:1.4vh 1.4vw;min-height:0}
+  .varianta{display:flex;align-items:center;gap:1vw;padding:.6vh 1.2vw;border-radius:18px;font-size:clamp(22px,2.9vw,4.63vh);
+    font-weight:800;line-height:1.12;text-align:left;transition:opacity .25s,transform .25s,outline-color .25s;outline:8px solid transparent}
+  .varianta .lit{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:12px;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-weight:900}
+  .varianta[data-i="0"]{background:var(--A)} .varianta[data-i="1"]{background:var(--B)}
+  .varianta[data-i="2"]{background:var(--C)} .varianta[data-i="3"]{background:var(--D)}
+  .variante.af{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+  .variante.af .varianta{justify-content:center;font-size:clamp(34px,5vw,8.33vh)}
+  .variante.af .varianta[data-i="0"]{background:var(--B)} .variante.af .varianta[data-i="1"]{background:var(--C)}
+  .variante.dezvaluit .varianta{opacity:.22;transform:scale(.97)}
+  .variante.dezvaluit .varianta.corect{opacity:1;transform:none;outline-color:var(--galben);outline-offset:-8px}
+  .variante.dezvaluit .varianta.corect .lit{background:var(--galben);color:#1a1300}
+
+  .numar{flex:1;display:flex;align-items:center;justify-content:center;gap:2vw;min-height:0}
+  .ghicit{display:flex;flex-direction:column;align-items:center;gap:.8vh;padding:1.2vh 1.5vw;border-radius:18px;background:var(--panou);min-width:26vw}
+  .ghicit label{font-size:clamp(18px,2.2vw,3.33vh);font-weight:900}
+  .ghicit.stanga label{color:var(--stanga)} .ghicit.dreapta label{color:var(--dreapta)}
+  .ghicit input{font:inherit;font-size:clamp(34px,5vw,7.78vh);font-weight:900;width:min(24vw,340px);text-align:center;border-radius:14px;
+    border:4px solid #3a4785;background:#060a1a;color:var(--alb);padding:.1em}
+  .ghicit .dif{font-size:clamp(16px,1.9vw,2.78vh);font-weight:700;color:var(--gri);min-height:1.3em}
+  .ghicit.castiga{outline:8px solid var(--galben);outline-offset:-8px}
+  .raspuns-numar{display:none;flex-direction:column;align-items:center;padding:1vh 2vw;border-radius:18px;background:var(--galben);color:#1a1300}
+  .raspuns-numar .et{font-size:clamp(16px,1.9vw,2.78vh);font-weight:800}
+  .raspuns-numar .val{font-size:clamp(50px,7.5vw,12.04vh);font-weight:900;line-height:1}
+  .numar.dezvaluit .raspuns-numar{display:flex;animation:intra .3s ease-out}
+
+  .pariu{display:none;justify-content:center;gap:2vw;font-size:clamp(16px,1.9vw,2.78vh);font-weight:800}
+  .pariu.vizibil{display:flex}
+  .pariu .p{padding:.3em .9em;border-radius:14px;background:var(--panou)}
+  .pariu .p.stanga{border:4px solid var(--stanga)} .pariu .p.dreapta{border:4px solid var(--dreapta)}
+
+  .explicatie{display:none;background:#fff8d6;color:#14110a;border-radius:16px;padding:1vh 1.4vw;font-size:clamp(17px,2.3vw,3.52vh);
+    font-weight:600;line-height:1.28;border-left:14px solid var(--galben)}
+  .explicatie.vizibil{display:block;animation:intra .3s ease-out}
+  .vizual{flex:1;display:none;align-items:center;justify-content:center;min-height:0;background:#060a1a;border-radius:18px;padding:1vh 1vw}
+  .vizual svg.viz{width:100%;height:100%;max-height:100%}
+  .moduri{display:flex;gap:1.2vw;flex-wrap:wrap;justify-content:center}
+  .mod{touch-action:manipulation;font-size:clamp(16px,1.9vw,2.78vh);font-weight:800;padding:.45em 1.1em;border-radius:14px;background:var(--panou2);color:var(--alb);border:4px solid transparent;min-height:60px}
+  .mod small{display:block;font-size:.62em;font-weight:600;color:var(--gri)}
+  .mod.ales{border-color:var(--galben);background:#2c3a7a}
+  .explicatie b{font-weight:900}
+
+  /* ---------- BARA DE COMENZI ---------- */
+  .comenzi{display:flex;gap:.6vw;padding:.8vh 1vw 1vh;background:#060a1a;align-items:stretch}
+  .comenzi button{font-size:clamp(14px,1.55vw,2.41vh);font-weight:800;padding:.5em .7em;border-radius:14px;background:var(--panou2);line-height:1.1}
+  .comenzi button small{display:block;font-size:.62em;font-weight:600;color:var(--gri)}
+  .comenzi .plus-s{background:var(--stanga);color:#1a0d00} .comenzi .plus-s small{color:#3b2200}
+  .comenzi .plus-d{background:var(--dreapta);color:#00222b} .comenzi .plus-d small{color:#003845}
+  .comenzi .minus{background:#3a2030;color:#ffb4c0;padding:.5em .55em}
+  .comenzi .principal{flex:1;background:var(--galben);color:#1a1300;font-size:clamp(18px,2.1vw,3.15vh)}
+  .comenzi .principal small{color:#4a3a00}
+  .comenzi .mic{background:var(--panou2)}
+
+  /* ---------- RUNDA / BANNERE ---------- */
+  .centru{align-items:center;justify-content:center;text-align:center;gap:2.5vh;padding:3vh 4vw}
+  .titlu-runda{font-size:clamp(26px,3.4vw,5.19vh);font-weight:900;color:var(--gri)}
+  .nume-runda{font-size:clamp(50px,9vw,13.89vh);font-weight:900;line-height:1;color:var(--galben)}
+  .detaliu-runda{font-size:clamp(20px,2.6vw,3.89vh);font-weight:700}
+  .icon{width:clamp(90px,14vh,170px);height:clamp(90px,14vh,170px)}
+  .banner-special{font-size:clamp(46px,8vw,12.96vh);font-weight:900;line-height:1}
+  .regula{font-size:clamp(22px,3vw,4.63vh);font-weight:700;max-width:90vw;line-height:1.25}
+  .scor-mic{display:flex;gap:4vw;justify-content:center;font-size:clamp(26px,4vw,5.93vh);font-weight:900}
+  .scor-mic .s{color:var(--stanga)} .scor-mic .d{color:var(--dreapta)}
+
+  /* ---------- FINAL ---------- */
+  #final{background:radial-gradient(ellipse at center,#24307a 0%,var(--fundal) 70%)}
+  .castigator{font-size:clamp(54px,10vw,15.74vh);font-weight:900;line-height:1.02;color:var(--galben);text-shadow:0 6px 0 #a5520a}
+  .scor-final{display:flex;gap:5vw;justify-content:center;align-items:flex-end}
+  .sf{display:flex;flex-direction:column;align-items:center}
+  .sf .n{font-size:clamp(22px,3vw,4.44vh);font-weight:900}
+  .sf .v{font-size:clamp(70px,12vw,18.52vh);font-weight:900;line-height:1}
+  .sf.stanga .n,.sf.stanga .v{color:var(--stanga)} .sf.dreapta .n,.sf.dreapta .v{color:var(--dreapta)}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+  .colt{position:fixed;top:.6vh;left:50%;transform:translateX(-50%);z-index:20;display:none;gap:.5vw}
+  .colt button{font-size:clamp(11px,1vw,1.39vh);font-weight:700;padding:.25em .6em;border-radius:8px;background:#1d2754;color:var(--gri);opacity:.75}
+  .mesaj{position:fixed;left:50%;top:1.2vh;transform:translateX(-50%);z-index:40;background:var(--galben);color:#1a1300;white-space:nowrap;
+    font-size:clamp(18px,2.4vw,3.70vh);font-weight:900;padding:.3em 1em;border-radius:16px;display:none;box-shadow:0 6px 0 #a5520a}
+  .mesaj.vizibil{display:block;animation:intra .2s ease-out}
+
+  /* ---- TABLA INTERACTIVĂ ---- */
+  html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+  button,.varianta{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  input{-webkit-user-select:text;user-select:text;touch-action:manipulation}
+  svg,canvas{-webkit-user-drag:none}
+  .ecran,#confetti{top:0;right:0;bottom:0;left:0}
+  .btn-mic{min-height:60px;min-width:60px}
+  .comenzi button{min-height:60px;min-width:60px}
+  .colt button{position:relative;min-width:60px;min-height:40px}
+  .colt button::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-22px}
+  .mesaj{pointer-events:none}
+</style>
+</head>
+<body>
+
+<script>
+/* =====================================================================
+   ÎNTREBĂRILE JOCULUI. Se pot schimba aici, fără să atingi restul codului.
+   Câmpuri:
+     runda:      1 Tiparul, 2 Becul, 3 Avionul, 4 Smartphone-ul, 5 Fulger,
+                 "departajare" (se joacă doar la egalitate, la final)
+     tip:        "grila" (A/B/C/D), "af" (adevărat/fals),
+                 "numar" (ghicește numărul: câștigă echipa cea mai aproape),
+                 "cine" (cine a zis), "termen" (ce termen psihologic e ăsta),
+                 "live" (probă pe viu, pe echipe: se arată „vizual”, punctul se dă cu +1)
+     vizual:     la "live": desenul (SVG) de pe ecran; vizualRaspuns: desenul de după răspuns
+     scurt:      true = intră în jocul scurt (implicit, ~5 minute)
+     intrebare:  textul de pe ecran
+     variante:   pentru grila / cine / termen: 4 variante, în ordinea A, B, C, D
+     corect:     indexul variantei corecte (0 = A, 1 = B, 2 = C, 3 = D);
+                 la "af": true (adevărat) sau false (fals)
+     raspuns:    la "numar": numărul corect; unitate: ce se scrie după el
+     timp:       secundele cronometrului (15–20)
+     special:    "dublu" (dublu sau nimic) sau "profesoara" (provocare pentru profesoară)
+     explicatie: 1–2 propoziții; între ** și ** se scrie îngroșat
+   Sursa fiecărei întrebări e în comentariul de deasupra ei și în SURSE-JOC.md.
+   ===================================================================== */
+const INTREBARI = [
+  // ---------------- RUNDA 1: TIPARUL · MEMORIA ----------------
+  // SURSA: Sparrow, Liu și Wegner (2011), Science 333 https://pubmed.ncbi.nlm.nih.gov/21764755/
+  //        Replicarea parțială: Camerer și colegii (2018), Nature Human Behaviour (partea „Google Stroop” nu s-a replicat) https://forrt.org/flora-replication-atlas/doi/10.1126/science.1207745/
+  // CONCEPT: memoria externă · amuzantă
+  { runda: 1, tip: "grila", timp: 15, scurt: true,
+    intrebare: "Faci poză la tablă „ca s-o ai”. Ce ții minte mai bine după aceea, după un studiu din 2011?",
+    variante: ["Unde ai salvat poza","Tot ce scria pe tablă","Culoarea markerului","Numele profesorului"], corect: 0,
+    explicatie: "**Unde** e informația, nu informația însăși: creierul o lasă pe seama **memoriei externe**, ca la carte după tipar. Atenție, **gândire critică**: o parte din studiu nu s-a mai repetat, deci ideea e încă discutată." },
+
+  // SURSA: Cepeda și colegii (2006), Psychological Bulletin 132(3) https://pubmed.ncbi.nlm.nih.gov/16719566/
+  //        Dunlosky și colegii (2013), Psychological Science in the Public Interest 14(1) https://doi.org/10.1177/1529100612453266
+  // CONCEPT: efectul de spațiere (memoria) · amuzantă
+  { runda: 1, tip: "af", timp: 15,
+    intrebare: "Tocitul toată noaptea dinaintea testului bate 4 reprize scurte de învățat, în 4 zile diferite.",
+    corect: false,
+    explicatie: "**Fals.** **Efectul de spațiere**: același timp de învățat, împărțit pe zile, rămâne mult mai bine în **memorie**. Tocitul de noapte ține cam până la ieșirea din clasă." },
+
+  // SURSA: Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (procedeele imaginației)
+  //        Presa cu șurub ca model: https://en.wikipedia.org/wiki/Printing_press
+  // CONCEPT: procedeele imaginației
+  { runda: 1, tip: "termen", timp: 15,
+    intrebare: "Gutenberg a luat presa cu șurub, folosită la struguri, și a pus-o să apese hârtia pe litere. Ce procedeu al imaginației e acesta?",
+    variante: ["Aglutinarea","Amplificarea","Analogia","Diminuarea"], corect: 2,
+    explicatie: "**Analogia**: muți o soluție dintr-un domeniu în altul, pentru că seamănă. E un procedeu al **imaginației**: mintea combină ce știe și creează ceva ce încă nu există." },
+
+  // SURSA: Murdock (1962), „The serial position effect of free recall”, Journal of Experimental Psychology 64(5) https://en.wikipedia.org/wiki/Serial-position_effect
+  // CONCEPT: efectul de poziție serială
+  { runda: 1, tip: "af", timp: 15, scurt: true,
+    intrebare: "Dintr-o listă de zece cuvinte auzite o dată, ținem minte mai bine primele și ultimele cuvinte.",
+    corect: true,
+    explicatie: "**Adevărat.** Pe primele le-ai repetat în gând, ultimele sunt încă „proaspete”, iar mijlocul se pierde: **efectul de poziție serială**." },
+
+  // SURSA: Craik și Lockhart (1972), Journal of Verbal Learning and Verbal Behavior 11(6) https://en.wikipedia.org/wiki/Levels_of_Processing_model
+  // CONCEPT: nivelurile de procesare (memoria) · amuzantă
+  { runda: 1, tip: "termen", timp: 15,
+    intrebare: "Ai copiat tema de la coleg în 3 minute, ca un copist. La test: gol total. De ce?",
+    variante: ["Procesare profundă","Procesare superficială","Memorie fotografică","Prea multă inteligență"], corect: 1,
+    explicatie: "**Procesarea superficială**: ai copiat literele, nu sensul. Ce înțelegi și legi de ce știi deja (**procesarea profundă**) rămâne în **memoria de lungă durată**." },
+
+  // SURSA: Miller (1956), Psychological Review 63(2); Cowan (2001), Behavioral and Brain Sciences 24 https://pubmed.ncbi.nlm.nih.gov/11515286/
+  // CONCEPT: memoria de scurtă durată
+  { runda: 1, tip: "numar", timp: 20,
+    intrebare: "Câte elemente ține deodată memoria de scurtă durată, după „numărul magic” al lui George Miller (1956)?",
+    raspuns: 7, unitate: "(plus sau minus 2)",
+    explicatie: "**7 ± 2**, a scris Miller (1956); cercetările mai noi spun chiar 4 ± 1 (Cowan, 2001). De aceea **memoria de scurtă durată** ține un cod doar cât îl repeți." },
+
+  // ---------------- RUNDA 2: BECUL · MOTIVAȚIA ȘI VOINȚA ----------------
+  // SURSA: Ryan și Deci (2000), American Psychologist 55(1) https://doi.org/10.1037/0003-066X.55.1.68
+  //        Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (motivația)
+  // CONCEPT: motivația intrinsecă · amuzantă
+  { runda: 2, tip: "termen", timp: 15, scurt: true,
+    intrebare: "Stai până la 2 noaptea să termini un nivel greu dintr-un joc, deși nu primești nimic pentru asta. Ce termen e ăsta?",
+    variante: ["Motivația extrinsecă","Frustrarea","Încăpățânarea","Motivația intrinsecă"], corect: 3,
+    explicatie: "**Motivația intrinsecă**: faci ceva din plăcerea lucrului în sine. Pe Edison îl împingeau și curiozitatea (**intrinsecă**), și investitorii (**extrinsecă**)." },
+
+  // SURSA: APA Dictionary of Psychology, „frustration tolerance” https://dictionary.apa.org/frustration-tolerance
+  //        Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (frustrarea, la motivație)
+  // CONCEPT: toleranța la frustrare (voința) · amuzantă
+  { runda: 2, tip: "termen", timp: 15, scurt: true,
+    intrebare: "Pierzi la FIFA a zecea oară, dar nu arunci controller-ul: schimbi tactica. Ce termen e ăsta?",
+    variante: ["Agresivitatea","Apatia","Toleranța la frustrare","FOMO"], corect: 2,
+    explicatie: "**Toleranța la frustrare**: rămâi calm și cauți altă cale când ceva îți blochează scopul. Edison a avut nevoie de tone de așa ceva; controller-ul tău îți mulțumește." },
+
+  // SURSA: Rutgers, Thomas A. Edison Papers, „The Carbon Filament Lamp” https://edison.rutgers.edu/life-of-edison/biographical-essays/lighting/the-carbon-filament-lamp
+  //        Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (calitățile voinței)
+  // CONCEPT: perseverența, calitate a voinței
+  { runda: 2, tip: "termen", timp: 15,
+    intrebare: "Echipa lui Edison a încercat material după material până a găsit un fir care să țină aprins. Ce calitate a voinței arată asta?",
+    variante: ["Perseverența","Impulsivitatea","Nehotărârea","Sugestibilitatea"], corect: 0,
+    explicatie: "**Perseverența**: continui spre un scop bun, schimbând mijloacele. E o calitate a **voinței**; defectul ei e **încăpățânarea**, adică ții la o hotărâre fără să asculți argumentele." },
+
+  // SURSA: Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (voința: etapele actului voluntar)
+  // CONCEPT: etapele actului voluntar
+  { runda: 2, tip: "grila", timp: 20, special: "profesoara",
+    intrebare: "Care e a doua etapă a actului voluntar, după apariția motivului și conștientizarea scopului?",
+    variante: ["Executarea hotărârii","Verificarea rezultatului","Luarea hotărârii","Lupta motivelor"], corect: 3,
+    explicatie: "**Lupta motivelor** (deliberarea): cântărești variantele. Urmează luarea hotărârii, apoi executarea și verificarea. **Voința**: ne propunem conștient un scop și învingem obstacolele până îl atingem." },
+
+  // SURSA: Deci, Koestner și Ryan (1999), meta-analiză pe 128 de studii, Psychological Bulletin 125(6) https://pubmed.ncbi.nlm.nih.gov/10589297/
+  // CONCEPT: efectul de suprajustificare (motivația)
+  { runda: 2, tip: "grila", timp: 15,
+    intrebare: "Desenai de plăcere. De când primești bani pe fiecare desen, îți place mai puțin. Ce s-a întâmplat?",
+    variante: ["Ți-a crescut motivația intrinsecă","Recompensa a slăbit motivația intrinsecă","Ai obosit de la bani","Nimic, banii nu contează"], corect: 1,
+    explicatie: "**Efectul de suprajustificare**: o recompensă din afară (**extrinsecă**), așteptată, poate stinge plăcerea (**intrinsecă**). Laudele sincere, în schimb, o pot crește." },
+
+  // SURSA: Digi24 (Timișoara, noiembrie 1884) https://www.digi24.ro/regional/digi24-timisoara/timisoara-130-de-ani-de-iluminat-electric-stradal-320305
+  //        Transelectrica, istoric 1884 https://www.transelectrica.ro/web/tel/istoric-1884
+  //        Wikipedia, Street light; Holborn Viaduct power station
+  // CONCEPT: gândirea critică, curiozitatea
+  { runda: 2, tip: "grila", timp: 15,
+    intrebare: "Multe site-uri scriu că Timișoara a fost „primul oraș din Europa” cu străzi luminate electric. Ce faci ca să afli dacă e adevărat?",
+    variante: ["Cauți dovezi în surse diferite","Crezi, dacă scrie peste tot","Întrebi cine are mai mulți urmăritori","Alegi varianta care îți place"], corect: 0,
+    explicatie: "**Gândirea critică**: compari surse și cauți dovada. Răspunsul: Timișoara a fost **primul oraș din România și unul dintre primele din Europa cu străzile luminate de becuri electrice** (noiembrie 1884); Parisul și Londra aveau deja lumină electrică pe străzi." },
+
+  // SURSA: Kroese și colegii (2014), „Bedtime procrastination”, Frontiers in Psychology 5:611 https://www.frontiersin.org/articles/10.3389/fpsyg.2014.00611/full
+  // CONCEPT: procrastinarea (voința) · amuzantă
+  { runda: 2, tip: "termen", timp: 15,
+    intrebare: "1 noaptea. Netflix: „Continui vizionarea?” Tu: „Încă un episod.” Ce termen e ăsta?",
+    variante: ["Insomnia","Procrastinarea somnului","Somnambulismul","Ritmul circadian"], corect: 1,
+    explicatie: "**Procrastinarea somnului**: amâni culcarea, deși nu te oprește nimic. **Voința** pierde în fața plăcerii de acum. Netflix nu întreabă degeaba." },
+
+  // ---------------- RUNDA 3: AVIONUL · IMAGINAȚIA ȘI EMOȚIILE ----------------
+  // SURSA: Tversky și Kahneman (1973), Cognitive Psychology 5(2) https://apps.dtic.mil/sti/pdfs/AD0767426.pdf
+  // CONCEPT: euristica disponibilității (bias cognitiv) · amuzantă
+  { runda: 3, tip: "termen", timp: 15, scurt: true,
+    intrebare: "Aseară ai văzut un film cu rechini, iar azi nu mai intri în mare nici până la genunchi. Ce te-a păcălit?",
+    variante: ["Euristica disponibilității","Motivația intrinsecă","Fixitatea funcțională","Conflictul constructiv"], corect: 0,
+    explicatie: "**Euristica disponibilității**, un bias al **gândirii**: ce ne vine ușor în minte (filmul de aseară) ni se pare și probabil. Rechinul e în capul tău, nu în apă." },
+
+  // SURSA: APA Dictionary of Psychology, „specific phobia” https://dictionary.apa.org/specific-phobia
+  //        Clark și Rock (2016), Frontiers in Psychology 7:754 https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.00754/full
+  // CONCEPT: fobia față de emoție
+  { runda: 3, tip: "af", timp: 20, scurt: true, special: "dublu",
+    intrebare: "Fobia de zbor e aceeași frică obișnuită pe care o simte aproape oricine la decolare.",
+    corect: false,
+    explicatie: "**Fals.** Frica de la decolare e o **emoție**: scurtă, de intensitate moderată. **Fobia** e o frică mult mai mare decât pericolul real, care te face să eviți zborul; evitarea o menține." },
+
+  // SURSA: Duncker (1945), fixitatea funcțională https://en.wikipedia.org/wiki/Functional_fixedness
+  //        Smithsonian, cutia lui Wilbur Wright (1899) https://smithsonianeducation.org/educators/lesson_plans/wright/wing_warping.html
+  // CONCEPT: imaginația creatoare, fixitatea funcțională
+  { runda: 3, tip: "termen", timp: 15,
+    intrebare: "Wilbur Wright a răsucit în mâini o cutie de carton și a văzut în ea o aripă. Ce capcană a minții a învins?",
+    variante: ["Euristica disponibilității","Compararea socială","Vibrația fantomă","Fixitatea funcțională"], corect: 3,
+    explicatie: "**Fixitatea funcțională**: vezi un obiect doar la ce folosește de obicei. Wilbur n-a văzut o cutie, a văzut o aripă: așa lucrează **imaginația creatoare**." },
+
+  // SURSA: Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (afectivitatea: clasificarea trăirilor afective)
+  // CONCEPT: emoția și afectul
+  { runda: 3, tip: "termen", timp: 15,
+    intrebare: "Panica bruscă la o turbulență puternică: scurtă, foarte intensă, greu de controlat. Ce fel de trăire afectivă e?",
+    variante: ["Sentimentul","Dispoziția","Afectul","Pasiunea"], corect: 2,
+    explicatie: "**Afectul**: scurt și foarte intens. Frica obișnuită dinaintea zborului e o **emoție**: trăire afectivă scurtă, de intensitate moderată, la o situație anume." },
+
+  // SURSA: Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (afectivitatea: emoții, dispoziții, sentimente, pasiuni)
+  // CONCEPT: sentimentul
+  { runda: 3, tip: "termen", timp: 15,
+    intrebare: "Dorul de cineva drag, plecat departe, care ține ani întregi. Ce fel de trăire afectivă e?",
+    variante: ["O emoție","O dispoziție","Un afect","Un sentiment"], corect: 3,
+    explicatie: "**Sentimentul**: trăire afectivă stabilă, de lungă durată, legată de o persoană sau de o idee. Emoția e scurtă, dispoziția e difuză, afectul e scurt și foarte intens." },
+
+  // SURSA: Smithsonian National Air and Space Museum, „Who Were the Wright Brothers, Really?” https://airandspace.si.edu/stories/editorial/who-were-wright-brothers-really
+  //        Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (temperamentul, caracterul)
+  // CONCEPT: temperamentul
+  { runda: 3, tip: "termen", timp: 15,
+    intrebare: "Wilbur, „calm și sigur pe el”; Orville, „mai impulsiv”. Ce latură a personalității descrie ritmul și energia reacțiilor?",
+    variante: ["Caracterul","Temperamentul","Aptitudinile","Inteligența"], corect: 1,
+    explicatie: "**Temperamentul**: ritmul și energia cu care reacționăm; nu e nici bun, nici rău. Lenea sau hărnicia țin de **caracter**, nu de temperament." },
+
+  // SURSA: Yerkes și Dodson (1908); BPS, The Psychologist https://www.bps.org.uk/psychologist/y-yerkes-dodson-law
+  //        Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (optimum motivațional)
+  // CONCEPT: optimul motivațional
+  { runda: 3, tip: "grila", timp: 15,
+    intrebare: "Înainte de un zbor de probă sau de o teză, cât de motivat e cel mai bine să fii?",
+    variante: ["La maximum, cât mai stresat","Deloc, complet relaxat","Moderat: nici prea puțin, nici prea mult","Nu contează deloc"], corect: 2,
+    explicatie: "**Optimul motivațional** (legea Yerkes–Dodson, o regulă generală): prea puțin și te plictisești, prea mult și intri în panică. La mijloc îți iese cel mai bine." },
+
+  // ---------------- RUNDA 4: SMARTPHONE-UL · ATENȚIA ----------------
+  // SURSA: Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (formele atenției)
+  //        Common Sense Media (2023), „Constant Companion”, 203 tineri de 11–17 ani https://about.commonsensemedia.org/sites/default/files/research-reports/2023-cs-smartphone-research-report_final-for-web.pdf
+  // CONCEPT: atenția involuntară
+  { runda: 4, tip: "grila", timp: 15, scurt: true,
+    intrebare: "Telefonul vibrează pe bancă și te uiți la el fără să vrei. Ce fel de atenție e asta?",
+    variante: ["Atenția voluntară","Atenția involuntară","Atenția postvoluntară","Nu e atenție, e memorie"], corect: 1,
+    explicatie: "**Atenția involuntară**: pornește singură, fără efort, la un stimul nou sau puternic. Repetat (jumătate dintre tineri ridică telefonul de 51 de ori pe zi sau mai des), gestul devine **deprindere**." },
+
+  // SURSA: Drouin, Kaiser și Miller (2012), Computers in Human Behavior 28 https://doi.org/10.1016/j.chb.2012.03.013
+  // CONCEPT: vibrația fantomă (percepția) · amuzantă
+  { runda: 4, tip: "termen", timp: 15, scurt: true,
+    intrebare: "Simți telefonul vibrând în buzunar, îl scoți și... nimic, niciun mesaj. Cum se numește?",
+    variante: ["Telepatia","FOMO","Phubbing","Vibrația fantomă"], corect: 3,
+    explicatie: "**Vibrația fantomă**, o eroare a **percepției**: creierul care așteaptă un mesaj ia orice furnicătură drept vibrație. 89 din 100 de studenți au simțit-o (2012). Creierul tău tocmai te-a păcălit." },
+
+  // SURSA: Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (formele atenției)
+  // CONCEPT: atenția postvoluntară
+  { runda: 4, tip: "grila", timp: 15,
+    intrebare: "Începi tema la mate cu efort, dar după 20 de minute te prinde și lucrezi fără să te forțezi. Ce atenție e?",
+    variante: ["Atenția involuntară","Atenția voluntară","Atenția postvoluntară","Atenția distributivă"], corect: 2,
+    explicatie: "**Atenția postvoluntară**: pornește voluntar, cu efort, apoi se menține prin interes, fără efort. E cea mai bună pentru învățat." },
+
+  // SURSA: Rubinstein, Meyer și Evans (2001); APA, „Multitasking: Switching costs” https://www.apa.org/topics/research/multitasking
+  //        Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (calitățile atenției)
+  // CONCEPT: mobilitatea și distributivitatea atenției
+  { runda: 4, tip: "grila", timp: 15,
+    intrebare: "Faci tema la română și scrii pe WhatsApp „în același timp”. Ce face, de fapt, atenția?",
+    variante: ["Sare de la una la alta și pierde timp","Le face pe amândouă perfect","Se dublează, ca un procesor","Doarme pe jumătate"], corect: 0,
+    explicatie: "**Mobilitatea atenției**: sare de la o sarcină la alta, iar fiecare salt costă timp și greșeli. **Distributivitatea** merge doar dacă una dintre activități e automată, ca mersul." },
+
+  // SURSA: Chotpitayasunondh și Douglas (2018), Journal of Applied Social Psychology 48(6) https://kar.kent.ac.uk/65777
+  // CONCEPT: relațiile interpersonale, nevoia de apartenență
+  { runda: 4, tip: "af", timp: 15,
+    intrebare: "Când cineva te ignoră pentru telefon, simți că nu contezi: îți e lovită nevoia de apartenență.",
+    corect: true,
+    explicatie: "**Adevărat.** Într-un experiment din 2018, cine era ignorat pentru telefon (**phubbing**) se simțea mai puțin legat de celălalt. **Relațiile interpersonale**: legăturile psihologice directe și conștiente dintre oameni." },
+
+  // SURSA: Festinger (1954), Human Relations 7; Vogel și colegii (2014), Psychology of Popular Media Culture 3(4) https://en.wikipedia.org/wiki/Social_comparison_theory
+  // CONCEPT: compararea socială, imaginea de sine
+  { runda: 4, tip: "termen", timp: 15,
+    intrebare: "Vezi pe Instagram vacanța „perfectă” a unei colege și te simți mai prost. Ce fel de comparare e asta?",
+    variante: ["Compararea socială descendentă","Compararea socială ascendentă","Fixitatea funcțională","Euristica disponibilității"], corect: 1,
+    explicatie: "**Compararea socială ascendentă**: te compari cu cineva care pare mai bine ca tine. Pe rețele vezi doar cele mai bune poze ale altora, iar asta îți poate scădea **imaginea de sine**." },
+
+  // SURSA: Skinner, programele de întărire https://www.simplypsychology.org/schedules-of-reinforcement.html
+  //        Harvard SITN (2018) https://sitn.hms.harvard.edu/flash/2018/dopamine-smartphones-battle-time/
+  // CONCEPT: recompensa variabilă
+  { runda: 4, tip: "grila", timp: 15,
+    intrebare: "Ce aparat te ține agățat cu același truc al recompensei ca notificările și scroll-ul?",
+    variante: ["Păcănelele","Automatul de cafea","Cântarul din baie","Ceasul deșteptător"], corect: 0,
+    explicatie: "**Recompensa variabilă**: câștigi uneori, la întâmplare, deci mai încerci o dată. Automatul de cafea îți dă de fiecare dată, așa că pleci liniștit de lângă el." },
+
+  // ---------------- RUNDA 5: PĂCĂLEȘTE-ȚI CREIERUL (live, pe echipe) ----------------
+  // SURSA: Stroop (1935), Journal of Experimental Psychology 18(6); APA https://www.apa.org/research-practice/conduct-research/stroop-effect
+  // CONCEPT: efectul Stroop, atenția voluntară · amuzantă
+  { runda: 5, tip: "live", timp: 30, scurt: true,
+    intrebare: "Câte un voluntar din fiecare echipă: spune CULOAREA fiecărui cuvânt, nu cuvântul. Cine termină fără greșeală, mai repede?",
+    vizual: "<svg viewBox=\"0 0 1440 420\" class=\"viz\" role=\"img\" aria-label=\"Cuvinte colorate\"><text x=\"180\" y=\"100\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#34d399\">ROȘU</text><text x=\"540\" y=\"100\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#38c6f4\">GALBEN</text><text x=\"900\" y=\"100\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#c084fc\">VERDE</text><text x=\"1260\" y=\"100\" text-anchor=\"middle\" font-size=\"64\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#ffd23f\">ALBASTRU</text><text x=\"180\" y=\"230\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#ff5c5c\">MOV</text><text x=\"540\" y=\"230\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#ffd23f\">VERDE</text><text x=\"900\" y=\"230\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#38c6f4\">ROȘU</text><text x=\"1260\" y=\"230\" text-anchor=\"middle\" font-size=\"64\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#c084fc\">ALBASTRU</text><text x=\"180\" y=\"360\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#ff5c5c\">GALBEN</text><text x=\"540\" y=\"360\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#34d399\">MOV</text><text x=\"900\" y=\"360\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#ffd23f\">ROȘU</text><text x=\"1260\" y=\"360\" text-anchor=\"middle\" font-size=\"64\" font-weight=\"900\" font-family=\"Segoe UI,Arial\" fill=\"#38c6f4\">VERDE</text></svg>",
+    explicatie: "**Efectul Stroop**: cititul e o **deprindere**, merge singur. Ca să spui culoarea, îl oprești cu **atenția voluntară**, cu efort. Punctul: echipa voluntarului mai rapid și fără greșeli." },
+
+  // SURSA: Müller-Lyer (1889) https://en.wikipedia.org/wiki/M%C3%BCller-Lyer_illusion
+  // CONCEPT: iluzia Müller-Lyer (percepția) · amuzantă
+  { runda: 5, tip: "live", timp: 15, scurt: true,
+    intrebare: "Care linie e mai lungă: A sau B? Fiecare echipă votează, apoi măsurăm.",
+    vizual: "<svg viewBox=\"0 0 1000 420\" class=\"viz\" role=\"img\" aria-label=\"Două linii cu săgeți\"><line x1=\"200\" y1=\"110\" x2=\"800\" y2=\"110\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M200 110 l70 -60 M200 110 l70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M800 110 l-70 -60 M800 110 l-70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><line x1=\"200\" y1=\"310\" x2=\"800\" y2=\"310\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M200 310 l-70 -60 M200 310 l-70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M800 310 l70 -60 M800 310 l70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"90\" y=\"126\" font-size=\"48\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">A</text><text x=\"90\" y=\"326\" font-size=\"48\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">B</text></svg>",
+    vizualRaspuns: "<svg viewBox=\"0 0 1000 420\" class=\"viz\" role=\"img\" aria-label=\"Două linii cu săgeți\"><line x1=\"200\" y1=\"110\" x2=\"800\" y2=\"110\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M200 110 l70 -60 M200 110 l70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M800 110 l-70 -60 M800 110 l-70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><line x1=\"200\" y1=\"310\" x2=\"800\" y2=\"310\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M200 310 l-70 -60 M200 310 l-70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M800 310 l70 -60 M800 310 l70 60\" stroke=\"#fff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"90\" y=\"126\" font-size=\"48\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">A</text><text x=\"90\" y=\"326\" font-size=\"48\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">B</text><line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"390\" stroke=\"#ffd23f\" stroke-width=\"6\" stroke-dasharray=\"16 12\"/><line x1=\"800\" y1=\"30\" x2=\"800\" y2=\"390\" stroke=\"#ffd23f\" stroke-width=\"6\" stroke-dasharray=\"16 12\"/></svg>",
+    explicatie: "Sunt **egale**! Săgețile păcălesc **percepția** (iluzia Müller-Lyer, 1889). Punct pentru echipa care a zis „egale”." },
+
+  // SURSA: Iluzia Ebbinghaus (Titchener) https://en.wikipedia.org/wiki/Ebbinghaus_illusion
+  // CONCEPT: iluzia Ebbinghaus (percepția)
+  { runda: 5, tip: "live", timp: 15,
+    intrebare: "Care cerc portocaliu e mai mare: A sau B?",
+    vizual: "<svg viewBox=\"0 -60 1100 600\" class=\"viz\" role=\"img\" aria-label=\"Două cercuri portocalii, unul înconjurat de cercuri mici, altul de cercuri mari\"><circle cx=\"410\" cy=\"210\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"355\" cy=\"305.2627944162882\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"245.00000000000003\" cy=\"305.2627944162883\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"190\" cy=\"210\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"244.99999999999994\" cy=\"114.73720558371177\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"355\" cy=\"114.73720558371176\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"300\" cy=\"210\" r=\"60\" fill=\"#ff8a1f\"/><circle cx=\"975\" cy=\"210\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"854.0779740156158\" cy=\"376.43489035165186\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"658.4220259843842\" cy=\"312.86241915118285\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"658.4220259843842\" cy=\"107.13758084881722\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"854.0779740156157\" cy=\"43.56510964834811\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"800\" cy=\"210\" r=\"60\" fill=\"#ff8a1f\"/><text x=\"300\" y=\"500\" text-anchor=\"middle\" font-size=\"40\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">A</text><text x=\"800\" y=\"500\" text-anchor=\"middle\" font-size=\"40\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">B</text></svg>",
+    vizualRaspuns: "<svg viewBox=\"0 -60 1100 600\" class=\"viz\" role=\"img\" aria-label=\"Două cercuri portocalii, unul înconjurat de cercuri mici, altul de cercuri mari\"><circle cx=\"410\" cy=\"210\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"355\" cy=\"305.2627944162882\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"245.00000000000003\" cy=\"305.2627944162883\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"190\" cy=\"210\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"244.99999999999994\" cy=\"114.73720558371177\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"355\" cy=\"114.73720558371176\" r=\"34\" fill=\"#9aa6d6\"/><circle cx=\"300\" cy=\"210\" r=\"60\" fill=\"#ff8a1f\"/><circle cx=\"975\" cy=\"210\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"854.0779740156158\" cy=\"376.43489035165186\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"658.4220259843842\" cy=\"312.86241915118285\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"658.4220259843842\" cy=\"107.13758084881722\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"854.0779740156157\" cy=\"43.56510964834811\" r=\"80\" fill=\"#9aa6d6\"/><circle cx=\"800\" cy=\"210\" r=\"60\" fill=\"#ff8a1f\"/><line x1=\"240\" y1=\"210\" x2=\"360\" y2=\"210\" stroke=\"#ffd23f\" stroke-width=\"8\"/><line x1=\"740\" y1=\"210\" x2=\"860\" y2=\"210\" stroke=\"#ffd23f\" stroke-width=\"8\"/><text x=\"300\" y=\"500\" text-anchor=\"middle\" font-size=\"40\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">A</text><text x=\"800\" y=\"500\" text-anchor=\"middle\" font-size=\"40\" font-weight=\"900\" fill=\"#ffd23f\" font-family=\"Segoe UI,Arial\">B</text></svg>",
+    explicatie: "Sunt **egale**. **Percepția** judecă mărimea după ce e în jur: lângă cercuri mari, cercul pare mic. Punct pentru echipa care a zis „egale”." },
+
+  // SURSA: Frederick (2005), „Cognitive Reflection and Decision Making”, Journal of Economic Perspectives 19(4) https://doi.org/10.1257/089533005775196732 (sumele, în lei, înmulțite cu 10)
+  // CONCEPT: reflecția cognitivă (gândirea) · amuzantă
+  { runda: 5, tip: "numar", timp: 20,
+    intrebare: "O bâtă și o minge costă împreună 11 lei. Bâta costă cu 10 lei mai mult decât mingea. Câți lei costă mingea?",
+    raspuns: 0.5, unitate: "lei (50 de bani)",
+    explicatie: "**50 de bani**: bâta 10,50 + mingea 0,50 = 11 lei. „1 leu” e răspunsul rapid, care sună bine; **gândirea** lentă îl verifică. Au greșit-o și mulți studenți de la universități mari." },
+
+  // ---------------- RUNDA 6: FULGER ----------------
+  // SURSA: Scientific American, „Do People Only Use 10 Percent of Their Brains?” https://www.scientificamerican.com/article/do-people-only-use-10-percent-of-their-brains/
+  // CONCEPT: mit despre creier · amuzantă
+  { runda: 6, tip: "af", timp: 15, scurt: true,
+    intrebare: "Folosim doar 10% din creier; restul stă în așteptare, pentru momentele de geniu.",
+    corect: false,
+    explicatie: "**Fals**, e un **mit**. Folosim tot creierul, doar că nu toate zonele lucrează deodată. Restul de 90% nu e „de rezervă”." },
+
+  // SURSA: NASA, „The Moon Illusion” https://science.nasa.gov/solar-system/moon/the-moon-illusion-why-does-the-moon-look-so-big-sometimes/
+  // CONCEPT: iluzia Lunii (percepția)
+  { runda: 6, tip: "af", timp: 15, scurt: true,
+    intrebare: "Luna pare mai mare lângă orizont, deși în poză are aceeași mărime ca sus pe cer.",
+    corect: true,
+    explicatie: "**Adevărat.** E **iluzia Lunii**, o păcăleală a **percepției**: Luna nu se apropie, creierul o „umflă”, iar savanții încă discută de ce." },
+
+  // SURSA: McGaugh (2004), Annual Review of Neuroscience 27 https://doi.org/10.1146/annurev.neuro.27.070203.144157
+  // CONCEPT: memoria emoțională
+  { runda: 6, tip: "af", timp: 15,
+    intrebare: "Ținem minte mai bine ce ne-a emoționat decât ce ne-a lăsat indiferenți.",
+    corect: true,
+    explicatie: "**Adevărat.** **Emoția** întărește întipărirea în **memorie**. De aceea refrenul unui hit pe care îl iubești rămâne, iar lecția plictisitoare fuge." },
+
+  // SURSA: Gilovich, Medvec și Savitsky (2000), Journal of Personality and Social Psychology 78(2) https://pubmed.ncbi.nlm.nih.gov/10707330/
+  // CONCEPT: efectul reflectorului · amuzantă
+  { runda: 6, tip: "af", timp: 15,
+    intrebare: "Vii la școală cu un tricou jenant: colegii îl observă cam cât crezi tu.",
+    corect: false,
+    explicatie: "**Fals.** Îl observă mult mai puțini decât crezi: **efectul reflectorului**. Nu ești pe scenă; fiecare se gândește la tricoul lui." },
+
+  // SURSA: BBC News (2017), „Busting the attention span myth” https://www.bbc.com/news/health-38896790
+  // CONCEPT: mit despre atenție · amuzantă
+  { runda: 6, tip: "af", timp: 15,
+    intrebare: "Din cauza telefoanelor, atenția noastră (8 secunde) e mai scurtă decât a peștelui auriu.",
+    corect: false,
+    explicatie: "**Fals**, e un **mit**: cifrele (8 secunde noi, 9 peștele) n-au niciun studiu serios în spate. Liniște, peștele auriu nu te bate la **atenție**." },
+
+  // SURSA: Programa de psihologie, clasa a X-a (OMEC 4598/2004) și manualele aprobate (Aramis 2005, Polirom 2005) (formele atenției)
+  // CONCEPT: atenția voluntară
+  { runda: 6, tip: "af", timp: 15,
+    intrebare: "Atenția voluntară cere efort, iar atenția involuntară pornește singură.",
+    corect: true,
+    explicatie: "**Adevărat.** Pe cea voluntară o pornești tu, cu efort (asculți lecția); pe cea involuntară o pornește stimulul (vibrația telefonului)." },
+
+  // ---------------- DEPARTAJARE (doar la egalitate) ----------------
+  // SURSA: Murre și Dros (2015), „Replication and Analysis of Ebbinghaus' Forgetting Curve”, PLOS ONE 10(7), tabelul 3 https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0120644
+  // CONCEPT: curba uitării
+  { runda: "departajare", tip: "numar", timp: 20,
+    intrebare: "Ebbinghaus și-a reînvățat listele după o zi. Câte procente din efortul de la început a „economisit”?",
+    raspuns: 34, unitate: "% (33,7%)",
+    explicatie: "**Doar vreo 34%**: cam două treimi din muncă a fost de refăcut. **Curba uitării**: uiți repede în primele ore, apoi tot mai încet. Repetarea o oprește." }
+
+];
+const RUNDE = {
+  1: { nume: "Tiparul", detaliu: "Memoria", icon: "carte" },
+  2: { nume: "Becul", detaliu: "Motivația și voința", icon: "bec" },
+  3: { nume: "Avionul", detaliu: "Imaginația și emoțiile", icon: "avion" },
+  4: { nume: "Smartphone-ul", detaliu: "Atenția", icon: "telefon" },
+  5: { nume: "Păcălește-ți creierul", detaliu: "Probe pe viu, pe echipe", icon: "ochi" },
+  6: { nume: "Runda fulger", detaliu: "Adevărat sau fals, câte 15 secunde", icon: "fulger" },
+  departajare: { nume: "Departajare", detaliu: "Egalitate! O singură întrebare decide.", icon: "fulger" }
+};
+</script>
+
+<!-- ================= START ================= -->
+<section id="start" class="ecran activ">
+  <div class="sigla">DUELUL MINȚILOR</div>
+  <div class="subtitlu">Update la creier: psihologia a 4 invenții</div>
+  <div class="echipe-start">
+    <div class="echipa-input"><label for="numeStanga">Echipa din stânga</label><input id="numeStanga" maxlength="18" value="STÂNGA"></div>
+    <div class="vs">VS</div>
+    <div class="echipa-input"><label for="numeDreapta">Echipa din dreapta</label><input id="numeDreapta" maxlength="18" value="DREAPTA"></div>
+  </div>
+  <div class="moduri" id="moduri">
+    <button class="mod ales" data-mod="scurt">Joc scurt<small>12 întrebări · ~5 minute</small></button>
+    <button class="mod" data-mod="complet">Joc complet<small>toate rundele · ~15 minute</small></button>
+  </div>
+  <button class="btn-mare" id="btnStart">Începe jocul</button>
+  <div class="runde-alege" id="rundeAlege"><span>sau doar o rundă:</span></div>
+  <div class="runde-alege"><button class="btn-mic" id="btnContinua" style="display:none">Continuă jocul salvat</button><button class="btn-mic" id="btnEcranStart">Ecran complet (F)</button></div>
+  <div class="taste">
+    <b>Spațiu</b> pornește timpul / arată răspunsul / mergi mai departe &nbsp; <b>&rarr;</b> următoarea &nbsp; <b>&larr;</b> înapoi<br>
+    <b>1</b> punct stânga &nbsp; <b>2</b> punct dreapta &nbsp; <b>Shift+1</b> / <b>Shift+2</b> scade un punct &nbsp; <b>F</b> ecran complet &nbsp; <b>S</b> sunet
+  </div>
+</section>
+
+<!-- ================= INTRO RUNDĂ / BANNER ================= -->
+<section id="intro" class="ecran">
+  <div class="bara-scor" data-scor></div>
+  <div class="ecran-int centru" style="flex:1;display:flex;flex-direction:column">
+    <div id="introIcon"></div>
+    <div class="titlu-runda" id="introTitlu"></div>
+    <div class="nume-runda" id="introNume"></div>
+    <div class="detaliu-runda" id="introDetaliu"></div>
+    <button class="btn-mare" id="btnIntro">Prima întrebare</button>
+  </div>
+</section>
+
+<section id="banner" class="ecran">
+  <div class="bara-scor" data-scor></div>
+  <div class="centru" style="flex:1;display:flex;flex-direction:column">
+    <div class="banner-special" id="bannerTitlu"></div>
+    <div class="regula" id="bannerRegula"></div>
+    <button class="btn-mare" id="btnBanner">Vezi întrebarea</button>
+  </div>
+</section>
+
+<!-- ================= ÎNTREBAREA ================= -->
+<section id="joc" class="ecran">
+  <div class="bara-scor" data-scor></div>
+  <div class="continut">
+    <div class="rand-sus">
+      <span class="tip" id="tipIntrebare"></span>
+      <span class="special" id="specialIntrebare"></span>
+      <div class="cronometru">
+        <div class="cron-bara"><div class="cron-umplere" id="cronUmplere"></div></div>
+        <div class="cron-nr" id="cronNr">15</div>
+      </div>
+    </div>
+    <div class="text-intrebare" id="textIntrebare"></div>
+    <div class="vizual" id="vizual"></div>
+    <div class="pariu" id="pariu">
+      <div class="p stanga" id="pariuS">Stânga: știe sau nu știe?</div>
+      <div class="p dreapta" id="pariuD">Dreapta: știe sau nu știe?</div>
+    </div>
+    <div class="variante" id="variante"></div>
+    <div class="numar" id="numar">
+      <div class="ghicit stanga" id="ghicitS"><label id="lblS">STÂNGA</label><input id="inS" inputmode="decimal" autocomplete="off" placeholder="?"><div class="dif" id="difS"></div></div>
+      <div class="raspuns-numar"><div class="et">Răspunsul corect</div><div class="val" id="valNumar"></div><div class="et" id="unitNumar"></div></div>
+      <div class="ghicit dreapta" id="ghicitD"><label id="lblD">DREAPTA</label><input id="inD" inputmode="decimal" autocomplete="off" placeholder="?"><div class="dif" id="difD"></div></div>
+    </div>
+    <div class="explicatie" id="explicatie"></div>
+  </div>
+  <div class="comenzi">
+    <button class="minus" id="minusS" title="Scade un punct stânga (Shift+1)">&minus;1</button>
+    <button class="plus-s" id="plusS"><span id="plusSTxt">+1</span> <span id="plusSNume">STÂNGA</span><small>tasta 1</small></button>
+    <button class="mic" id="btnInapoi">&larr;<small>înapoi</small></button>
+    <button class="principal" id="btnPrincipal">Pornește timpul<small>Spațiu</small></button>
+    <button class="mic" id="btnUrm">&rarr;<small>următoarea</small></button>
+    <button class="plus-d" id="plusD"><span id="plusDTxt">+1</span> <span id="plusDNume">DREAPTA</span><small>tasta 2</small></button>
+    <button class="minus" id="minusD" title="Scade un punct dreapta (Shift+2)">&minus;1</button>
+  </div>
+</section>
+
+<!-- ================= SFÂRȘIT DE RUNDĂ ================= -->
+<section id="pauza" class="ecran">
+  <div class="bara-scor" data-scor></div>
+  <div class="centru" style="flex:1;display:flex;flex-direction:column">
+    <div class="titlu-runda" id="pauzaTitlu"></div>
+    <div class="scor-mic"><span class="s" id="pauzaS"></span><span>:</span><span class="d" id="pauzaD"></span></div>
+    <div class="detaliu-runda" id="pauzaLider"></div>
+    <button class="btn-mare" id="btnPauza">Runda următoare</button>
+    <div class="taste">Poți ține ecranul ăsta deschis cât prezinți următoarea invenție. Scorul rămâne.</div>
+  </div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section id="final" class="ecran centru">
+  <div class="titlu-runda" id="finalSus">Și câștigătorul este…</div>
+  <div class="castigator" id="castigator"></div>
+  <div class="scor-final">
+    <div class="sf stanga"><div class="n" id="finalNS"></div><div class="v" id="finalVS"></div></div>
+    <div class="sf dreapta"><div class="n" id="finalND"></div><div class="v" id="finalVD"></div></div>
+  </div>
+  <div class="runde-alege">
+    <button class="btn-mare" id="btnDinNou">Joacă din nou</button>
+    <button class="btn-mic" id="btnDepartajare" style="display:none">Întrebarea de departajare</button>
+  </div>
+</section>
+
+<div class="colt" id="colt"><button id="btnMeniu">Meniu</button><button id="btnSunet">Sunet: pornit</button><button id="btnEcran">Ecran complet (F)</button><a class="inapoi-colt" href="../index.html">&larr; Prezentarea</a></div>
+<div class="mesaj" id="mesaj"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+
+/* ---------- ICONIȚE (SVG desenat în pagină, fără fișiere) ---------- */
+const ICON = {
+  carte:  '<svg class="icon" viewBox="0 0 100 100"><path d="M10 22 Q30 14 50 24 Q70 14 90 22 V82 Q70 74 50 84 Q30 74 10 82Z" fill="#ffd23f"/><path d="M50 24 V84" stroke="#0a0f24" stroke-width="4"/><path d="M20 36h20M20 48h20M20 60h20M60 36h20M60 48h20M60 60h20" stroke="#a5520a" stroke-width="4"/></svg>',
+  bec:    '<svg class="icon" viewBox="0 0 100 100"><circle cx="50" cy="40" r="28" fill="#ffd23f"/><rect x="38" y="64" width="24" height="18" rx="3" fill="#c9d1ee"/><path d="M40 70h20M40 76h20" stroke="#0a0f24" stroke-width="3"/><path d="M42 50 L46 34 L50 46 L54 34 L58 50" fill="none" stroke="#a5520a" stroke-width="4"/></svg>',
+  avion:  '<svg class="icon" viewBox="0 0 100 100"><rect x="8" y="30" width="84" height="8" fill="#ffd23f"/><rect x="8" y="58" width="84" height="8" fill="#ffd23f"/><path d="M20 38v20M50 38v20M80 38v20" stroke="#c9d1ee" stroke-width="4"/><rect x="42" y="42" width="16" height="12" fill="#a5520a"/></svg>',
+  telefon:'<svg class="icon" viewBox="0 0 100 100"><rect x="28" y="8" width="44" height="84" rx="9" fill="#ffd23f"/><rect x="33" y="17" width="34" height="62" rx="3" fill="#0a0f24"/><circle cx="50" cy="85" r="3.5" fill="#a5520a"/></svg>',
+  fulger: '<svg class="icon" viewBox="0 0 100 100"><path d="M58 6 L22 56 H46 L38 94 L78 40 H54Z" fill="#ffd23f"/></svg>',
+  ochi:   '<svg class="icon" viewBox="0 0 100 100"><path d="M6 50 Q50 8 94 50 Q50 92 6 50Z" fill="#ffd23f"/><circle cx="50" cy="50" r="18" fill="#0a0f24"/><circle cx="56" cy="44" r="6" fill="#fff"/></svg>'
+};
+const TIP_ETICHETA = { grila:"GRILĂ", af:"ADEVĂRAT SAU FALS?", numar:"GHICEȘTE NUMĂRUL", cine:"CINE A ZIS?", termen:"CE TERMEN E ĂSTA?", live:"PĂCĂLEȘTE-ȚI CREIERUL" };
+
+/* ---------- STAREA JOCULUI ---------- */
+const S = {
+  nume: ["STÂNGA","DREAPTA"], scor: [0,0],
+  ordine: [], poz: 0, doarRunda: null,
+  faza: "nepornit",          // nepornit | ruleaza | oprit | dezvaluit
+  rest: 0, total: 0, ultimaSec: -1, cron: null, sfarsitCron: 0,
+  acordat: {},               // întrebările „numar” deja punctate automat
+  sunet: true,
+  mod: "scurt"               // scurt (implicit) | complet
+};
+
+function construiesteOrdine(doar){
+  const r = doar ? [doar] : [1,2,3,4,5,6];
+  const o = [];
+  r.forEach(n => INTREBARI.forEach((q,i) => { if (q.runda === n && (doar || S.mod === "complet" || q.scurt)) o.push(i); }));
+  return o;
+}
+
+/* ---------- SALVARE (dacă se închide fereastra din greșeală) ---------- */
+function salveaza(){
+  try { localStorage.setItem("duelulMintilor", JSON.stringify({nume:S.nume, scor:S.scor, ordine:S.ordine, poz:S.poz, doarRunda:S.doarRunda, acordat:S.acordat})); } catch(e){}
+}
+function citesteSalvarea(){
+  try { const t = localStorage.getItem("duelulMintilor"); return t ? JSON.parse(t) : null; } catch(e){ return null; }
+}
+function stergeSalvarea(){ try { localStorage.removeItem("duelulMintilor"); } catch(e){} }
+
+/* ---------- SUNETE (Web Audio, fără fișiere) ---------- */
+let AC = null;
+function audio(){
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return null; } }
+  if (AC.state === "suspended") AC.resume();
+  return AC;
+}
+function ton(frecv, start, durata, tip, vol, frecvFinal){
+  if (!S.sunet) return;
+  const ac = audio(); if (!ac) return;
+  const t0 = ac.currentTime + start;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = tip || "sine";
+  o.frequency.setValueAtTime(frecv, t0);
+  if (frecvFinal) o.frequency.exponentialRampToValueAtTime(frecvFinal, t0 + durata);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol || 0.2, t0 + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + durata);
+  o.connect(g); g.connect(ac.destination);
+  o.start(t0); o.stop(t0 + durata + 0.03);
+}
+const SUNET = {
+  tic(urgent, par){ ton(urgent ? 1500 : (par ? 1100 : 820), 0, 0.045, "square", urgent ? 0.12 : 0.06); },
+  corect(){ [523,659,784,1047].forEach((f,i) => ton(f, i*0.09, 0.22, "triangle", 0.22)); },
+  gresit(){ ton(220, 0, 0.28, "sawtooth", 0.14, 150); ton(150, 0.28, 0.42, "sawtooth", 0.14, 90); },
+  timp(){ ton(130, 0, 0.7, "square", 0.13); ton(98, 0, 0.7, "square", 0.08); },
+  punct(){ ton(880, 0, 0.1, "triangle", 0.2); ton(1320, 0.08, 0.16, "triangle", 0.2); },
+  start(){ ton(660, 0, 0.12, "triangle", 0.18); ton(990, 0.12, 0.18, "triangle", 0.18); },
+  special(){ [392,494,587,784,587,784].forEach((f,i) => ton(f, i*0.11, 0.2, "square", 0.08)); },
+  fanfara(){
+    const n = [[392,0,.18],[523,.18,.18],[659,.36,.18],[784,.54,.4],[659,.98,.16],[784,1.14,.9],
+               [523,1.14,.9],[392,1.14,.9]];
+    n.forEach(([f,t,d]) => { ton(f, t, d, "sawtooth", 0.07); ton(f*2, t, d, "triangle", 0.05); });
+  }
+};
+
+/* ---------- ECRANE ---------- */
+function arata(id){
+  document.querySelectorAll(".ecran").forEach(e => e.classList.toggle("activ", e.id === id));
+  $("colt").style.display = id === "start" ? "none" : "flex";
+  if (id !== "final") opresteConfetti();
+  if (id !== "start") deseneazaScor();
+}
+function deseneazaScor(saltIdx){
+  const q = curenta();
+  const r = q ? RUNDE[q.runda] : null;
+  const html =
+    '<div class="scor-echipa stanga"><div class="scor-nume">'+esc(S.nume[0])+'</div><div class="scor-val'+(saltIdx===0?' salt':'')+'">'+fmt(S.scor[0])+'</div></div>'+
+    '<div class="scor-mijloc"><div class="eticheta-runda">'+(r ? esc(r.nume) : "")+'</div><div class="contor">'+contorText()+'</div></div>'+
+    '<div class="scor-echipa dreapta"><div class="scor-nume">'+esc(S.nume[1])+'</div><div class="scor-val'+(saltIdx===1?' salt':'')+'">'+fmt(S.scor[1])+'</div></div>';
+  document.querySelectorAll("[data-scor]").forEach(b => b.innerHTML = html);
+}
+function contorText(){
+  const q = curenta(); if (!q || q.runda === "departajare") return "";
+  if (q.special === "profesoara") return "Întrebarea bonus";
+  const dinRunda = S.ordine.filter(i => INTREBARI[i].runda === q.runda && INTREBARI[i].special !== "profesoara");
+  const k = dinRunda.indexOf(S.ordine[S.poz]) + 1;
+  return "Întrebarea " + k + " din " + dinRunda.length;
+}
+function esc(t){ return String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function bold(t){ return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
+function fmt(n){ return String(n).replace(".", ","); }
+function curenta(){ return S.ordine.length ? INTREBARI[S.ordine[S.poz]] : null; }
+function mesaj(t){
+  const m = $("mesaj"); m.textContent = t; m.classList.remove("vizibil"); void m.offsetWidth; m.classList.add("vizibil");
+  clearTimeout(mesaj._t); mesaj._t = setTimeout(() => m.classList.remove("vizibil"), 1400);
+}
+
+/* ---------- FLUXUL JOCULUI ---------- */
+function pornesteJoc(doar){
+  audio();
+  S.nume = [($("numeStanga").value.trim() || "STÂNGA").toUpperCase(), ($("numeDreapta").value.trim() || "DREAPTA").toUpperCase()];
+  S.scor = [0,0]; S.acordat = {}; S.doarRunda = doar || null;
+  S.ordine = construiesteOrdine(doar); S.poz = 0;
+  salveaza(); SUNET.start();
+  introRunda();
+}
+function continuaJoc(){
+  const s = citesteSalvarea(); if (!s) return;
+  audio();
+  Object.assign(S, { nume:s.nume, scor:s.scor, ordine:s.ordine, poz:s.poz, doarRunda:s.doarRunda, acordat:s.acordat || {} });
+  $("numeStanga").value = S.nume[0]; $("numeDreapta").value = S.nume[1];
+  afiseazaIntrebare();
+}
+function introRunda(){
+  const q = curenta(); const r = RUNDE[q.runda];
+  $("introIcon").innerHTML = ICON[r.icon];
+  $("introTitlu").textContent = q.runda === "departajare" ? "" : (q.runda === 6 ? "Ultima rundă" : "Runda " + q.runda);
+  $("introNume").textContent = r.nume;
+  $("introDetaliu").textContent = r.detaliu;
+  arata("intro");
+}
+function afiseazaIntrebareCuBanner(){
+  const q = curenta();
+  if (q.special === "dublu") {
+    $("bannerTitlu").textContent = "DUBLU SAU NIMIC!";
+    $("bannerTitlu").style.color = "var(--galben)";
+    $("bannerRegula").innerHTML = "Răspunsul corect valorează <b>2 puncte</b>.<br>Echipa care greșește <b>pierde 1 punct</b>.";
+    SUNET.special(); arata("banner"); return;
+  }
+  if (q.special === "profesoara") {
+    $("bannerTitlu").textContent = "PROVOCARE PENTRU DOAMNA PROFESOARĂ";
+    $("bannerTitlu").style.color = "#f0abfc";
+    $("bannerRegula").innerHTML = "Răspunde doamna profesoară. Înainte, fiecare echipă pariază:<br><b>știe</b> (degetul mare sus) sau <b>nu știe</b> (degetul mare jos)?<br>Echipa care a ghicit primește <b>1 punct</b>.";
+    SUNET.special(); arata("banner"); return;
+  }
+  afiseazaIntrebare();
+}
+function afiseazaIntrebare(){
+  opresteCron();
+  const q = curenta();
+  arata("joc");
+  S.faza = "nepornit";
+  S.total = q.timp || 15; S.rest = S.total; S.ultimaSec = -1;
+  $("tipIntrebare").textContent = TIP_ETICHETA[q.tip];
+  const sp = $("specialIntrebare");
+  sp.className = "special" + (q.special === "dublu" ? " dublu" : q.special === "profesoara" ? " prof" : "");
+  sp.textContent = q.special === "dublu" ? "DUBLU SAU NIMIC" : q.special === "profesoara" ? "PROVOCARE PENTRU PROFESOARĂ" : "";
+  $("textIntrebare").textContent = q.intrebare;
+  $("explicatie").className = "explicatie"; $("explicatie").innerHTML = "";
+  $("pariu").className = "pariu" + (q.special === "profesoara" ? " vizibil" : "");
+  $("pariuS").textContent = S.nume[0] + ": știe sau nu știe?";
+  $("pariuD").textContent = S.nume[1] + ": știe sau nu știe?";
+  const pts = puncte();
+  $("plusSTxt").textContent = "+" + pts; $("plusDTxt").textContent = "+" + pts;
+  $("plusSNume").textContent = S.nume[0]; $("plusDNume").textContent = S.nume[1];
+  $("minusS").innerHTML = "&minus;1"; $("minusD").innerHTML = "&minus;1";
+
+  const v = $("variante"), nr = $("numar"), viz = $("vizual");
+  viz.style.display = "none"; viz.innerHTML = "";
+  if (q.tip === "live") {
+    v.style.display = "none"; nr.style.display = "none";
+    viz.innerHTML = q.vizual || ""; viz.style.display = "flex";
+  } else if (q.tip === "numar") {
+    v.style.display = "none"; nr.style.display = "flex"; nr.className = "numar";
+    $("lblS").textContent = S.nume[0]; $("lblD").textContent = S.nume[1];
+    $("inS").value = ""; $("inD").value = ""; $("difS").textContent = ""; $("difD").textContent = "";
+    $("ghicitS").classList.remove("castiga"); $("ghicitD").classList.remove("castiga");
+    $("valNumar").textContent = fmt(q.raspuns); $("unitNumar").textContent = q.unitate || "";
+  } else {
+    nr.style.display = "none"; v.style.display = "grid";
+    const lista = q.tip === "af" ? ["ADEVĂRAT","FALS"] : q.variante;
+    v.className = "variante" + (q.tip === "af" ? " af" : "");
+    v.innerHTML = lista.map((t,i) =>
+      '<div class="varianta" data-i="'+i+'">'+(q.tip === "af" ? "" : '<span class="lit">'+"ABCD"[i]+'</span>')+'<span>'+esc(t)+'</span></div>').join("");
+  }
+  actualizeazaCron();
+  actualizeazaButon();
+  salveaza();
+  potrivesteText();
+}
+function puncte(){ const q = curenta(); return q && q.special === "dublu" ? 2 : 1; }
+
+/* micșorează textul întrebării dacă nu încape (proiector 4:3, rezoluții mici) */
+function potrivesteText(){
+  const t = $("textIntrebare");
+  t.style.fontSize = "";
+  const cont = t.parentElement;
+  document.querySelectorAll(".varianta").forEach(e => e.style.fontSize = "");
+  $("explicatie").style.fontSize = "";
+  const nuIncape = () => {
+    if (cont.scrollHeight > cont.clientHeight + 4) return true;
+    for (const e of document.querySelectorAll(".varianta")) if (e.scrollHeight > e.clientHeight + 2) return true;
+    return false;
+  };
+  let pas = 0;
+  while (nuIncape() && pas < 14) {
+    const fs = parseFloat(getComputedStyle(t).fontSize);
+    t.style.fontSize = (fs * 0.93) + "px";
+    document.querySelectorAll(".varianta").forEach(e => { e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * 0.95) + "px"; });
+    $("explicatie").style.fontSize = (parseFloat(getComputedStyle($("explicatie")).fontSize) * 0.95) + "px";
+    pas++;
+  }
+}
+
+/* ---------- CRONOMETRUL ---------- */
+function pornesteCron(){
+  if (S.faza === "dezvaluit") return;
+  if (S.rest <= 0) S.rest = S.total;
+  S.faza = "ruleaza";
+  S.sfarsitCron = Date.now() + S.rest * 1000;
+  S.ultimaSec = Math.ceil(S.rest);
+  clearInterval(S.cron);
+  S.cron = setInterval(pasCron, 200);
+  SUNET.tic(false, true);
+  actualizeazaButon();
+}
+function opresteCron(){ clearInterval(S.cron); S.cron = null; if (S.faza === "ruleaza") S.faza = "oprit"; }
+function pasCron(){
+  S.rest = Math.max(0, (S.sfarsitCron - Date.now()) / 1000);
+  const sec = Math.ceil(S.rest);
+  if (sec !== S.ultimaSec) {
+    S.ultimaSec = sec;
+    if (sec > 0) SUNET.tic(sec <= 5, sec % 2 === 0);
+  }
+  if (S.rest <= 0) {
+    clearInterval(S.cron); S.cron = null; S.faza = "oprit";
+    SUNET.timp();
+    $("cronNr").classList.add("gata");
+    actualizeazaButon();
+  }
+  actualizeazaCron();
+}
+function actualizeazaCron(){
+  const sec = Math.ceil(S.rest);
+  const el = $("cronNr");
+  el.textContent = sec;
+  el.classList.toggle("urgent", sec <= 5 && sec > 0 && S.faza === "ruleaza");
+  if (S.rest > 0) el.classList.remove("gata");
+  const p = S.total ? S.rest / S.total : 0;
+  const u = $("cronUmplere");
+  u.style.width = (p * 100) + "%";
+  u.style.backgroundColor = p > 0.5 ? "var(--verde)" : p > 0.25 ? "var(--galben)" : "var(--rosu)";
+}
+function actualizeazaButon(){
+  const b = $("btnPrincipal");
+  const ultima = S.poz >= S.ordine.length - 1;
+  let t;
+  if (S.faza === "nepornit") t = "Pornește timpul";
+  else if (S.faza === "ruleaza") t = "Arată răspunsul";
+  else if (S.faza === "oprit") t = "Arată răspunsul";
+  else t = ultima ? "Vezi scorul" : "Următoarea";
+  b.innerHTML = t + "<small>Spațiu</small>";
+}
+
+/* ---------- RĂSPUNSUL ---------- */
+function dezvaluie(){
+  if (S.faza === "dezvaluit") return;
+  opresteCron();
+  S.faza = "dezvaluit";
+  const q = curenta();
+  if (q.tip === "numar") {
+    $("numar").classList.add("dezvaluit");
+    const a = citesteNr($("inS").value), b = citesteNr($("inD").value);
+    const pts = puncte();
+    if (a !== null) $("difS").textContent = a === q.raspuns ? "exact!" : "diferență: " + fmt(rot(Math.abs(a - q.raspuns)));
+    if (b !== null) $("difD").textContent = b === q.raspuns ? "exact!" : "diferență: " + fmt(rot(Math.abs(b - q.raspuns)));
+    const cheie = String(S.ordine[S.poz]);
+    if (a !== null && b !== null) {
+      const da = Math.abs(a - q.raspuns), db = Math.abs(b - q.raspuns);
+      const castiga = da < db ? [0] : db < da ? [1] : [0,1];
+      castiga.forEach(i => $(i === 0 ? "ghicitS" : "ghicitD").classList.add("castiga"));
+      if (!S.acordat[cheie]) {
+        S.acordat[cheie] = true;
+        castiga.forEach(i => S.scor[i] += pts);
+        setTimeout(() => {
+          deseneazaScor(castiga.length === 1 ? castiga[0] : undefined);
+          mesaj(castiga.length === 2 ? "Egal! +" + pts + " pentru amândouă" : "+" + pts + " " + S.nume[castiga[0]] + " (mai aproape)");
+        }, 350);
+      }
+    } else if (a !== null || b !== null) {
+      mesaj("Scrie ambele răspunsuri sau dă punctul cu +1");
+    }
+  } else if (q.tip === "live") {
+    if (q.vizualRaspuns) $("vizual").innerHTML = q.vizualRaspuns;
+  } else {
+    const idx = q.tip === "af" ? (q.corect ? 0 : 1) : q.corect;
+    $("variante").classList.add("dezvaluit");
+    const c = document.querySelector('.varianta[data-i="'+idx+'"]');
+    if (c) c.classList.add("corect");
+  }
+  SUNET.corect();
+  $("explicatie").innerHTML = bold(q.explicatie);
+  $("explicatie").classList.add("vizibil");
+  actualizeazaButon();
+  salveaza();
+  potrivesteText();
+}
+function citesteNr(t){
+  t = String(t).trim().replace(/\s/g, "").replace(",", ".");
+  if (t === "" || isNaN(Number(t))) return null;
+  return Number(t);
+}
+function rot(x){ return Math.round(x * 100) / 100; }
+
+/* ---------- PUNCTE ---------- */
+function daPuncte(echipa, semn){
+  const pts = semn > 0 ? puncte() : 1;
+  S.scor[echipa] += semn * pts;
+  deseneazaScor(echipa);
+  if (semn > 0) SUNET.punct(); else SUNET.gresit();
+  mesaj((semn > 0 ? "+" : "−") + pts + " " + S.nume[echipa]);
+  salveaza();
+}
+
+/* ---------- NAVIGARE ---------- */
+function urmatoarea(){
+  opresteCron();
+  const q = curenta();
+  if (q && q.runda === "departajare") { finalJoc(true); return; }
+  if (S.poz >= S.ordine.length - 1) { finalJoc(false); return; }
+  const rundaVeche = q.runda;
+  S.poz++;
+  salveaza();
+  const qn = curenta();
+  if (qn.runda !== rundaVeche) { sfarsitRunda(rundaVeche); return; }
+  afiseazaIntrebareCuBanner();
+}
+function inapoi(){
+  opresteCron();
+  if (S.poz > 0) { S.poz--; afiseazaIntrebare(); }
+}
+function sfarsitRunda(r){
+  $("pauzaTitlu").textContent = "Sfârșitul rundei: " + RUNDE[r].nume;
+  $("pauzaS").textContent = S.nume[0] + " " + fmt(S.scor[0]);
+  $("pauzaD").textContent = fmt(S.scor[1]) + " " + S.nume[1];
+  $("pauzaLider").textContent = S.scor[0] === S.scor[1] ? "Egalitate. Totul se joacă în continuare!"
+    : "Conduce " + S.nume[S.scor[0] > S.scor[1] ? 0 : 1] + ".";
+  $("btnPauza").textContent = "Runda următoare: " + RUNDE[curenta().runda].nume;
+  // scorul arătat sus e al rundei care urmează; pe acest ecran ascundem eticheta
+  arata("pauza");
+  document.querySelectorAll("#pauza .eticheta-runda").forEach(e => e.textContent = "Pauză");
+  document.querySelectorAll("#pauza .contor").forEach(e => e.textContent = "");
+}
+function finalJoc(dupaDepartajare){
+  opresteCron();
+  const [a,b] = S.scor;
+  $("finalNS").textContent = S.nume[0]; $("finalVS").textContent = fmt(a);
+  $("finalND").textContent = S.nume[1]; $("finalVD").textContent = fmt(b);
+  const egal = a === b;
+  $("finalSus").textContent = egal ? "Scorul final" : "Și câștigătorul este…";
+  $("castigator").textContent = egal ? "EGALITATE!" : S.nume[a > b ? 0 : 1];
+  $("btnDepartajare").style.display = (egal && !dupaDepartajare) ? "inline-block" : "none";
+  if (egal && dupaDepartajare) $("finalSus").textContent = "Egalitate și după departajare: câștigă toată clasa!";
+  arata("final");
+  stergeSalvarea();
+  SUNET.fanfara();
+  confetti(egal ? ["#ff8a1f","#29d9ff","#ffd23f","#ffffff"] : (a > b ? ["#ff8a1f","#ffd23f","#ffffff"] : ["#29d9ff","#ffd23f","#ffffff"]));
+}
+function departajare(){
+  const i = INTREBARI.findIndex(q => q.runda === "departajare");
+  if (i < 0) return;
+  S.ordine = [i]; S.poz = 0;
+  introRunda();
+}
+
+/* ---------- CONFETTI (canvas, ușor pentru laptopuri slabe) ---------- */
+let confettiAnim = null;
+function opresteConfetti(){ cancelAnimationFrame(confettiAnim); confettiAnim = null; const c = $("confetti"); c.getContext("2d").clearRect(0, 0, c.width, c.height); }
+function confetti(culori){
+  const c = $("confetti"), ctx = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const N = 150, P = [];
+  for (let i = 0; i < N; i++) P.push({
+    x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.6,
+    vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 3.5,
+    w: 8 + Math.random() * 10, h: 5 + Math.random() * 7,
+    r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.25,
+    col: culori[i % culori.length]
+  });
+  const start = performance.now();
+  cancelAnimationFrame(confettiAnim);
+  (function cadru(t){
+    const dt = t - start;
+    ctx.clearRect(0, 0, c.width, c.height);
+    let vii = 0;
+    for (const p of P) {
+      p.x += p.vx + Math.sin((t / 400) + p.r) * 0.6; p.y += p.vy; p.r += p.vr;
+      if (p.y > c.height + 20) { if (dt < 4500) { p.y = -20; p.x = Math.random() * c.width; } else continue; }
+      vii++;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h * Math.abs(Math.cos(p.r)) + 1);
+      ctx.restore();
+    }
+    if (vii > 0 && dt < 12000) confettiAnim = requestAnimationFrame(cadru);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  })(start);
+}
+
+/* ---------- ECRAN COMPLET, SUNET ---------- */
+function eEcranComplet(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+function ecranComplet(){
+  const d = document, el = d.documentElement;
+  if (!eEcranComplet()) {
+    const r = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (r) { try { const p = r.call(el); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+  } else { const x = d.exitFullscreen || d.webkitExitFullscreen; if (x) try { x.call(d); } catch (e) {} }
+}
+function comutaSunet(){ S.sunet = !S.sunet; $("btnSunet").textContent = "Sunet: " + (S.sunet ? "pornit" : "oprit"); mesaj(S.sunet ? "Sunet pornit" : "Sunet oprit"); }
+
+/* ---------- ACȚIUNEA PRINCIPALĂ (Spațiu) ---------- */
+function actiunePrincipala(){
+  const activ = document.querySelector(".ecran.activ").id;
+  if (activ === "start") { pornesteJoc(null); return; }
+  if (activ === "intro") { afiseazaIntrebareCuBanner(); return; }
+  if (activ === "banner") { afiseazaIntrebare(); return; }
+  if (activ === "pauza") { introRunda(); return; }
+  if (activ === "final") { return; }
+  if (S.faza === "nepornit") pornesteCron();
+  else if (S.faza === "ruleaza" || S.faza === "oprit") dezvaluie();
+  else urmatoarea();
+}
+
+/* ---------- BUTOANE ---------- */
+$("btnStart").onclick = () => { if (!eEcranComplet()) ecranComplet(); pornesteJoc(null); };
+$("btnContinua").onclick = () => { if (!eEcranComplet()) ecranComplet(); continuaJoc(); };
+$("btnIntro").onclick = afiseazaIntrebareCuBanner;
+$("btnBanner").onclick = afiseazaIntrebare;
+$("btnPauza").onclick = introRunda;
+$("btnPrincipal").onclick = actiunePrincipala;
+$("btnUrm").onclick = urmatoarea;
+$("btnInapoi").onclick = inapoi;
+$("plusS").onclick = () => daPuncte(0, +1);
+$("plusD").onclick = () => daPuncte(1, +1);
+$("minusS").onclick = () => daPuncte(0, -1);
+$("minusD").onclick = () => daPuncte(1, -1);
+$("btnDinNou").onclick = () => { stergeSalvarea(); $("btnContinua").style.display = "none"; arata("start"); };
+$("btnDepartajare").onclick = departajare;
+$("btnMeniu").onclick = () => { opresteCron(); salveaza(); $("btnContinua").style.display = "inline-block"; arata("start"); };
+$("btnSunet").onclick = comutaSunet;
+$("btnEcran").onclick = ecranComplet;
+$("btnEcranStart").onclick = ecranComplet;
+document.querySelectorAll("#moduri .mod").forEach(b => b.onclick = () => {
+  S.mod = b.dataset.mod;
+  document.querySelectorAll("#moduri .mod").forEach(x => x.classList.toggle("ales", x === b));
+});
+[1,2,3,4,5,6].forEach(n => {
+  const b = document.createElement("button");
+  b.className = "btn-mic"; b.textContent = RUNDE[n].nume;
+  b.onclick = () => { if (!eEcranComplet()) ecranComplet(); pornesteJoc(n); };
+  $("rundeAlege").appendChild(b);
+});
+if (citesteSalvarea()) $("btnContinua").style.display = "inline-block";
+// butoanele nu rămân „apăsate” (altfel Spațiul le-ar apăsa din nou)
+document.addEventListener("click", e => { if (e.target.closest("button")) e.target.closest("button").blur(); });
+
+/* ---------- TABLA: fără meniu la apăsare lungă ---------- */
+document.addEventListener("contextmenu", e => { if (!e.target.closest("input")) e.preventDefault(); });
+document.addEventListener("dragstart", e => e.preventDefault());
+document.addEventListener("selectstart", e => { if (!e.target.closest || !e.target.closest("input")) e.preventDefault(); });
+
+/* ---------- TASTATURA ---------- */
+document.addEventListener("keydown", e => {
+  const tinta = e.target;
+  const inInput = tinta && tinta.tagName === "INPUT";
+  if (inInput) {
+    if (e.key === "Enter") {
+      e.preventDefault(); tinta.blur();
+      if (document.querySelector(".ecran.activ").id === "start") pornesteJoc(null);
+      else if (S.faza !== "dezvaluit") dezvaluie();
+    } else if (e.key === "Tab" && tinta.id === "inS") { e.preventDefault(); $("inD").focus(); }
+    return;
+  }
+  const activ = document.querySelector(".ecran.activ").id;
+  if (e.code === "KeyF") { ecranComplet(); return; }
+  if (e.code === "KeyS") { comutaSunet(); return; }
+  if (e.code === "Space" || e.key === " ") { e.preventDefault(); actiunePrincipala(); return; }
+  if (e.key === "ArrowRight") { e.preventDefault();
+    if (activ === "joc") urmatoarea(); else if (activ !== "start" && activ !== "final") actiunePrincipala(); return; }
+  if (e.key === "ArrowLeft") { e.preventDefault(); if (activ === "joc") inapoi(); return; }
+  if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault();
+    if (activ === "joc") { if (S.faza === "ruleaza") opresteCron(), actualizeazaButon(); else if (S.faza !== "dezvaluit") pornesteCron(); } return; }
+  if (activ === "joc" || activ === "pauza") {
+    if (e.code === "Digit1" || e.code === "Numpad1") { daPuncte(0, e.shiftKey ? -1 : +1); return; }
+    if (e.code === "Digit2" || e.code === "Numpad2") { daPuncte(1, e.shiftKey ? -1 : +1); return; }
+  }
+});
+addEventListener("resize", () => { if (document.querySelector(".ecran.activ").id === "joc") potrivesteText(); });
+
+// pentru test: expune starea (nu afectează jocul)
+window.__duel = { S, INTREBARI };
+})();
+</script>
+<a class="inapoi-prez" href="../index.html" title="Înapoi la prezentare">&larr; Prezentarea</a>
+<style>.inapoi-prez{position:fixed;left:.8vw;top:.8vh;z-index:60;font:700 clamp(13px,1.2vw,18px) "Segoe UI",Arial,sans-serif;color:#c9d1ee;background:#1d2754;padding:.5em .9em;border-radius:10px;text-decoration:none;opacity:.85;min-height:60px;min-width:60px;display:flex;align-items:center;touch-action:manipulation}.inapoi-prez:hover{opacity:1}body:not(:has(#start.activ)):not(:has(#final.activ)) .inapoi-prez{display:none}.colt a.inapoi-colt{position:relative;display:flex;align-items:center;min-width:60px;min-height:40px;font-size:clamp(11px,1vw,1.39vh);font-weight:700;padding:.25em .6em;border-radius:8px;background:#1d2754;color:#c9d1ee;opacity:.75;text-decoration:none;touch-action:manipulation}.colt a.inapoi-colt::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-22px}</style>
+</body>
+</html>
